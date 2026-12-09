@@ -37,11 +37,6 @@ Served with GitHub Pages from the `main` branch, repository root.
 `index.html` also carries a small fallback copy of the sample data, used only if `data.json`
 cannot be fetched.
 
-## License
-
-Content and papers belong to their respective authors. Code in this repository is provided
-as-is for the showcase.
-
 ## figures[] (optional)
 
 Figures and clips from the published papers are attributed to the paper they come from. They are
@@ -98,3 +93,8 @@ Rules the pipeline and the page both follow:
 
 Publishing a run with no `figures` key leaves the page exactly as it is: the section is additive and
 optional, like `axes`.
+
+## License
+
+Content and papers belong to their respective authors. Code in this repository is provided
+as-is for the showcase.
