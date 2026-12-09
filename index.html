@@ -3,158 +3,146 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>تكنولوجيا الخرسانة المتقدمة — عرض تفاعلي</title>
-<meta name="description" content="عرض تفاعلي لبحث مبني على أتمتة: محاور الخرسانة المتقدمة، نتائج بمصادرها واقتباساتها، ودرجات ثقة.">
-<link rel="stylesheet" href="styles.css">
+<title>تكنولوجيا الخرسانة المتقدمة — حالة الشغل</title>
+<meta name="description" content="صفحة حالة: مراجعة الأدبيات في تكنولوجيا الخرسانة المتقدمة، وسؤال البحث، والمحاور الستة، والطريقة. أول تجميعة للنتايج بتتبني من جديد.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'PSA';font-style:normal;font-weight:400;font-display:swap;src:url('psa-400-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011;}
+@font-face{font-family:'PSA';font-style:normal;font-weight:600;font-display:swap;src:url('psa-600-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011;}
+@font-face{font-family:'PSA';font-style:normal;font-weight:700;font-display:swap;src:url('psa-700-arabic.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+2010-2011;}
+@font-face{font-family:'PSA';font-style:normal;font-weight:400;font-display:swap;src:url('psa-400-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'PSA';font-style:normal;font-weight:600;font-display:swap;src:url('psa-600-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'PSA';font-style:normal;font-weight:700;font-display:swap;src:url('psa-700-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F;}
+@font-face{font-family:'MONO';font-style:normal;font-weight:400;font-display:swap;src:url('mono-400-latin.woff2') format('woff2');}
+@font-face{font-family:'MONO';font-style:normal;font-weight:500;font-display:swap;src:url('mono-500-latin.woff2') format('woff2');}
+
+:root{
+  --bg:#08090b;
+  --ink:#f4f1ea;
+  --ink-2:rgba(244,241,234,.84);
+  --ink-3:rgba(244,241,234,.64);
+  --line:rgba(244,241,234,.15);
+  --teal:#7ec4b2;
+  --amber:#e0b062;
+  --card:rgba(255,255,255,.025);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);}
+body{font-family:'PSA','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.9;-webkit-font-smoothing:antialiased;}
+.en{font-family:'MONO',ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;unicode-bidi:isolate;letter-spacing:.02em;}
+.wrap{max-width:1080px;margin:0 auto;padding:64px 28px 72px;}
+.kicker{font-family:'MONO',monospace;font-size:11.5px;letter-spacing:.22em;color:var(--ink-3);text-transform:uppercase;}
+h1{font-size:clamp(30px,4.4vw,52px);line-height:1.25;margin:14px 0 18px;font-weight:700;letter-spacing:-.01em;}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--ink-2);margin:0;max-width:62ch;}
+.hero{border-bottom:1px solid var(--line);padding-bottom:36px;}
+.figure{margin:0 0 26px;}
+.figure img{display:block;width:100%;max-width:560px;height:auto;border-radius:14px;border:1px solid var(--line);}
+.figure figcaption{font-size:12.5px;color:var(--ink-3);margin-top:8px;}
+
+.status{
+  margin:34px 0 0;padding:22px 24px;border-radius:14px;
+  border:1px solid rgba(224,176,98,.42);
+  background:linear-gradient(180deg,rgba(224,176,98,.10),rgba(224,176,98,.03));
+}
+.status h2{margin:0 0 10px;font-size:19px;font-weight:700;color:var(--amber);}
+.status p{margin:0;color:var(--ink);font-size:16.5px;}
+.status .date{display:block;margin-top:12px;font-size:13.5px;color:var(--ink-3);}
+
+section{margin-top:56px;}
+h2.sec{font-size:13px;font-family:'MONO',monospace;letter-spacing:.18em;color:var(--teal);text-transform:uppercase;margin:0 0 6px;}
+h3.sec{font-size:clamp(22px,2.6vw,30px);margin:0 0 18px;font-weight:700;}
+p.body{color:var(--ink-2);margin:0 0 14px;max-width:70ch;}
+
+.q{border-inline-start:2px solid var(--teal);padding-inline-start:18px;margin:0;font-size:clamp(18px,2vw,23px);line-height:1.8;color:var(--ink);}
+
+.axes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;padding:0;list-style:none;}
+.axes li{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--card);}
+.axes .ar{display:block;font-size:16.5px;font-weight:600;}
+.axes .code{display:block;margin-top:6px;font-size:11.5px;color:var(--ink-3);text-align:right;}
+
+ol.steps{margin:8px 0 0;padding:0;list-style:none;counter-reset:s;}
+ol.steps li{counter-increment:s;position:relative;padding-inline-start:42px;margin-bottom:16px;color:var(--ink-2);max-width:72ch;}
+ol.steps li::before{
+  content:counter(s,decimal-leading-zero);position:absolute;inset-inline-start:0;top:2px;
+  font-family:'MONO',monospace;font-size:12px;color:var(--teal);opacity:.9;
+}
+ol.steps strong{color:var(--ink);font-weight:600;}
+
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;color:var(--ink-3);font-size:13px;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;}
+
+@media (max-width:720px){
+  .wrap{padding:40px 18px 56px;}
+  .axes{grid-template-columns:1fr;}
+  body{font-size:16px;}
+  section{margin-top:42px;}
+}
+</style>
 </head>
 <body>
-<div class="sc-app">
-  <div class="sc-wrap">
+<main class="wrap">
 
-    <header class="sc-hero">
-      <div class="sc-hero-in">
-        <div class="sc-hero-text">
-          <div class="sc-hero-top">
-            <span class="sc-kicker" dir="ltr">ADVANCED CONCRETE TECHNOLOGY</span>
-            <span class="sc-sample" id="samplePill">بيانات تجريبية</span>
-            <button type="button" class="sc-present-btn" id="present-btn" aria-pressed="false">وضع العرض</button>
-          </div>
-          <h1>تكنولوجيا الخرسانة المتقدمة</h1>
-          <p class="sc-opener" id="opener"></p>
-          <p class="sc-lede">
-            عرض تفاعلي لبحث مبني على أتمتة. كل سؤال بيتحوّل لوكيل مستقل، وكل نتيجة بتيجي بمصدرها واقتباسها،
-            وكل رقم بيتفلتر حسب المحور ودرجة الثقة.
-          </p>
-        </div>
-        <figure class="sc-hero-fig">
-          <picture>
-            <source srcset="hero.webp" type="image/webp">
-            <img src="hero.jpg" width="1400" height="788" alt="قشرة خرسانية رقيقة الانحناء تحت ضوء جانبي" fetchpriority="high" decoding="async">
-          </picture>
-          <figcaption>صورة توضيحية لشكل خرساني، مش من الدراسة.</figcaption>
-        </figure>
-      </div>
+  <header class="hero">
+    <div class="kicker" dir="ltr">ADVANCED CONCRETE TECHNOLOGY</div>
+    <h1>تكنولوجيا الخرسانة المتقدمة</h1>
+    <p class="lede">صفحة بتقول الشغل واقف فين. مفيش عليها نتايج ولا أرقام من الأوراق، لأن أول تجميعة للنتايج اتشالت وبتتبني من جديد.</p>
 
-      <p class="sc-banner" id="banner" role="status"></p>
-      <div class="sc-prov" id="prov"></div>
-      <div class="sc-stats" id="stats"></div>
-      <p class="sc-note" id="note"></p>
+    <figure class="figure" style="margin-top:28px">
+      <img src="hero.jpg" width="1400" height="788" alt="صورة توضيحية لشكل خرساني رقيق الانحناء تحت ضوء جانبي" fetchpriority="high">
+      <figcaption>صورة توضيحية لشكل خرساني، مش من نتايج الدراسة.</figcaption>
+    </figure>
 
-      <nav class="sc-nav" aria-label="أقسام الصفحة">
-        <a href="#pipeline">الوركفلو</a>
-        <a href="#axes">المحاور</a>
-        <a href="#results">النتائج</a>
-        <a href="#method">المنهج</a>
-        <a href="#figures" id="nav-figures" hidden>الأشكال</a>
-        <a href="#sources">المصادر</a>
-      </nav>
-    </header>
+    <div class="status">
+      <h2>المراجعة الأولى بتتبني من جديد</h2>
+      <p>أول تجميعة للنتايج اتشالت من الصفحة لأن تقسيمها على المحاور مش سليم: نتايج كتير كانت متحطة تحت محور مش بتاعها. الاقتباسات نفسها من الأوراق والأرقام موجودة جواها، لكن الترتيب على المحاور غلط، وده مش حاجة ينفع تتعرض على دكتور.</p>
+      <span class="date">اتشالت في <span class="en">9</span> ديسمبر <span class="en">2026</span>. الصفحة هتفضل كده لحد ما التصنيف يتحقق.</span>
+    </div>
+  </header>
 
-    <section class="sc-sec" id="pipeline">
-      <span class="sc-kicker" dir="ltr">01 / PIPELINE</span>
-      <h2>إزاي البحث بيتعمل</h2>
-      <p class="sc-sub">ست مراحل على n8n. اضغط على أي مرحلة تشوف اللي داخل لها واللي طالع منها، والقاعدة اللي بتمنع الخطأ فيها.</p>
-      <div class="sc-pipe" id="pipe"></div>
-      <div class="sc-tour" id="tourbar" hidden></div>
-    </section>
+  <section>
+    <h2 class="sec" dir="ltr">01 / QUESTION</h2>
+    <h3 class="sec">البحث بيسأل إيه</h3>
+    <p class="q">إيه اللي بيتحكم في أداء الخرسانة المتقدمة دلوقتي — مقاومة الضغط، التشغيلية، المتانة — وإيه اللي الأدبيات المنشورة بتقوله فعلًا في كل محور من محاوره، بأرقام منسوبة لمصدرها مش بانطباع عام.</p>
+  </section>
 
-    <section class="sc-sec" id="axes">
-      <span class="sc-kicker" dir="ltr">02 / AXES</span>
-      <h2 id="axesTitle">المحاور والنتائج</h2>
-      <p class="sc-sub">الشريط تحت كل محور بيوضح توزيع الثقة في نتايجه. اضغط على المحور تفلتر النتائج عليه.</p>
-      <div class="sc-axes" id="axes-grid"></div>
-      <div id="questions"></div>
-    </section>
+  <section>
+    <h2 class="sec" dir="ltr">02 / AXES</h2>
+    <h3 class="sec">اللي الدراسة بتدور عليه</h3>
+    <p class="body">ست محاور بتتغطى في المراجعة. الأسماء دي بتقول الموضوع اللي كل محور بيشتغل عليه، ومش معناها إن فيه نتايج جاهزة تحت كل واحد.</p>
+    <ul class="axes">
+      <li><span class="ar">خرسانة عالية المقاومة وفائقة الأداء</span><span class="code en">HSC / UHPC</span></li>
+      <li><span class="ar">خرسانة ذاتية الدمك</span><span class="code en">SCC</span></li>
+      <li><span class="ar">خرسانة مسلحة بالألياف</span><span class="code en">FRC</span></li>
+      <li><span class="ar">الطباعة ثلاثية الأبعاد للخرسانة</span><span class="code en">3DCP</span></li>
+      <li><span class="ar">المتانة والشفاء الذاتي</span><span class="code en">DURABILITY / SELF-HEALING</span></li>
+      <li><span class="ar">الأكواد والمواصفات</span><span class="code en">CODES &amp; STANDARDS</span></li>
+    </ul>
+  </section>
 
-    <section class="sc-sec" id="results">
-      <span class="sc-kicker" dir="ltr">03 / FINDINGS</span>
-      <h2>النتائج: ادعاء، اقتباس، مصدر</h2>
-      <p class="sc-sub">كل بطاقة فيها جملة بالعربي، اقتباس حرفي بالإنجليزي من الملخص، والمصدر برابطه. فلتر بالمحور أو الثقة أو نوع الدراسة.</p>
+  <section>
+    <h2 class="sec" dir="ltr">03 / METHOD</h2>
+    <h3 class="sec">الطريقة في كلام بسيط</h3>
+    <p class="body">المراجعة بتتم على مراحل، وكل مرحلة ليها شرط لازم يتحقق قبل اللي بعدها.</p>
+    <ol class="steps">
+      <li><strong>الدوران على الأوراق.</strong> في كل محور بندور على أوراق منشورة، وبنجيب الملخص الكامل مش العنوان بس.</li>
+      <li><strong>استخراج الجملة والاقتباس.</strong> من كل ورقة بنطلع جملة واحدة فيها رقم، وبنحتفظ بالاقتباس الإنجليزي زي ما هو بالحرف.</li>
+      <li><strong>مطابقة الرقم.</strong> بنتأكد إن الرقم اللي في الجملة موجود فعلًا جوه نص الاقتباس، وإن الاقتباس نفسه موجود في الورقة.</li>
+      <li><strong>التصنيف على المحور.</strong> بعد كده بنسأل: الجملة دي تخص المحور اللي حطيناها فيه؟ الخطوة دي هي اللي فشلت في أول تجميعة، وبنعيدها من الأول.</li>
+      <li><strong>اللي يعدي بس هو اللي يتعرض.</strong> أي جملة مابتعديش خطوة من دول بتتشال أو بتتصحح، مش بتتعرض بعلامة تحذير.</li>
+    </ol>
+  </section>
 
-      <div class="sc-filters">
-        <div class="sc-filter">
-          <span class="sc-filter-l">المحور</span>
-          <div class="sc-chips" id="f-axis"></div>
-        </div>
-        <div class="sc-filter">
-          <span class="sc-filter-l">الثقة</span>
-          <div class="sc-chips" id="f-conf"></div>
-        </div>
-        <div class="sc-filter">
-          <span class="sc-filter-l">نوع الدراسة</span>
-          <div class="sc-chips" id="f-type"></div>
-        </div>
-        <div class="sc-filter sc-filter-search">
-          <label class="sc-filter-l" for="f-q">بحث في النتائج</label>
-          <input id="f-q" class="sc-input" type="text" placeholder="مثال: التئام، ألياف، 3DCP" autocomplete="off">
-        </div>
-      </div>
+  <section>
+    <h2 class="sec" dir="ltr">04 / NOW</h2>
+    <h3 class="sec">إيه اللي بيحصل دلوقتي</h3>
+    <p class="body">بنعيد تجميع النتايج من الأول، والتصنيف على المحاور بيتحقق جملة بجملة قبل أي عرض. لما التصنيف يبقى سليم، الصفحة هترجع تعرض النتايج، وكل نتيجة هتيجي مع اقتباسها ورقمها و<span class="en">DOI</span> الورقة.</p>
+    <p class="body">الصفحة دي بتوصف حالة الشغل، مش نتايجه. مفيش عليها ولا رقم من الأوراق، ومفيش عليها عدّاد ولا نتيجة.</p>
+  </section>
 
-      <div class="sc-stage-nav" id="stage-nav" hidden>
-        <button type="button" class="sc-snav" id="snav-prev" aria-label="النتيجة السابقة">→</button>
-        <span class="sc-snav-i" id="snav-i" dir="ltr">1 / 1</span>
-        <button type="button" class="sc-snav" id="snav-next" aria-label="النتيجة التالية">←</button>
-        <span class="sc-snav-hint">الأسهم للتنقل · F لملء الشاشة · Esc للخروج</span>
-      </div>
-      <div class="sc-count">
-        <span id="count"></span>
-        <button type="button" class="sc-reset" id="reset" hidden>إعادة ضبط</button>
-      </div>
+  <footer>
+    <span>آخر تحديث للحالة: <span class="en">9</span> ديسمبر <span class="en">2026</span></span>
+    <span class="en">ADVANCED CONCRETE TECHNOLOGY · STATUS</span>
+  </footer>
 
-      <div class="sc-grid" id="grid"></div>
-      <div class="sc-empty" id="empty" hidden>
-        <p>مفيش نتائج بالفلتر ده.</p>
-        <button type="button" class="sc-reset" id="reset2">إعادة ضبط الفلاتر</button>
-      </div>
-    </section>
-
-    <section class="sc-sec" id="method">
-      <span class="sc-kicker" dir="ltr">04 / METHOD</span>
-      <h2>إيه اللي بيخلي الدكتور يثق</h2>
-      <div class="sc-method">
-        <div class="sc-m">
-          <span class="sc-m-n">01</span>
-          <h3>الاقتباس حرفي</h3>
-          <p>كل نتيجة وراها جملة منقولة زي ما هي من الملخص الإنجليزي، مش إعادة صياغة.</p>
-        </div>
-        <div class="sc-m">
-          <span class="sc-m-n">02</span>
-          <h3>المصدر برابطه</h3>
-          <p>كل بطاقة فيها عنوان الورقة وسنتها ورابط DOI، تقدر تفتحه وتقرأ الأصل.</p>
-        </div>
-        <div class="sc-m">
-          <span class="sc-m-n">03</span>
-          <h3>الثقة بتنزل لما الدليل يضعف</h3>
-          <p>لو الملخص مفيهوش رقم أو الدليل مش مباشر، الدرجة تنزل والفجوة تتكتب في نفس البطاقة.</p>
-        </div>
-      </div>
-      <div class="sc-limits">
-        <h3>حدود لازم تتقال في البريزنتيشن</h3>
-        <ul>
-          <li>النظام بيقرأ <b>ملخصات</b>، مش النص الكامل للورقة.</li>
-          <li>مفيش تحقق معملي: الأرقام منقولة من الورقة زي ما هي.</li>
-          <li>بنود الأكواد اللي مالهاش رقم بند متحقق منه بتظهر بـ «يحتاج تحقق».</li>
-          <li id="limits-sample">العينة الحالية تجريبية: الصياغة العربية ودرجات الثقة مش نهائية.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="sc-sec" id="figures" hidden>
-      <span class="sc-kicker" dir="ltr">05 / FIGURES</span>
-      <h2>الأشكال من الأوراق</h2>
-      <p class="sc-sub">كل شكل هنا من ورقة منشورة، ومكتوب جنبه مكانه في الورقة ورابط الـ DOI. الشكل اللي مش مسموح بإعادة نشره بيظهر كرابط للورقة الأصلية، مش كصورة.</p>
-      <div class="sc-figs" id="figures-grid"></div>
-    </section>
-
-    <section class="sc-sec" id="sources">
-      <span class="sc-kicker" dir="ltr" id="sources-kicker">06 / SOURCES</span>
-      <h2 id="sourcesTitle">المصادر</h2>
-      <ul class="sc-sources" id="sources-list"></ul>
-    </section>
-
-    <footer class="sc-foot" id="foot"></footer>
-  </div>
-</div>
-<script src="app.js"></script>
+</main>
 </body>
 </html>
