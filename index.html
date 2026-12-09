@@ -17,20 +17,26 @@
           <div class="sc-hero-top">
             <span class="sc-kicker" dir="ltr">ADVANCED CONCRETE TECHNOLOGY</span>
             <span class="sc-sample" id="samplePill">بيانات تجريبية</span>
+            <button type="button" class="sc-present-btn" id="present-btn" aria-pressed="false">وضع العرض</button>
           </div>
           <h1>تكنولوجيا الخرسانة المتقدمة</h1>
+          <p class="sc-opener" id="opener"></p>
           <p class="sc-lede">
             عرض تفاعلي لبحث مبني على أتمتة. كل سؤال بيتحوّل لوكيل مستقل، وكل نتيجة بتيجي بمصدرها واقتباسها،
             وكل رقم بيتفلتر حسب المحور ودرجة الثقة.
           </p>
         </div>
         <figure class="sc-hero-fig">
-          <img src="hero.jpg" width="1400" height="788" alt="قشرة خرسانية رقيقة الانحناء تحت ضوء جانبي">
+          <picture>
+            <source srcset="hero.webp" type="image/webp">
+            <img src="hero.jpg" width="1400" height="788" alt="قشرة خرسانية رقيقة الانحناء تحت ضوء جانبي" fetchpriority="high" decoding="async">
+          </picture>
           <figcaption>صورة توضيحية لشكل خرساني، مش من الدراسة.</figcaption>
         </figure>
       </div>
 
       <p class="sc-banner" id="banner" role="status"></p>
+      <div class="sc-prov" id="prov"></div>
       <div class="sc-stats" id="stats"></div>
       <p class="sc-note" id="note"></p>
 
@@ -49,6 +55,7 @@
       <h2>إزاي البحث بيتعمل</h2>
       <p class="sc-sub">ست مراحل على n8n. اضغط على أي مرحلة تشوف اللي داخل لها واللي طالع منها، والقاعدة اللي بتمنع الخطأ فيها.</p>
       <div class="sc-pipe" id="pipe"></div>
+      <div class="sc-tour" id="tourbar" hidden></div>
     </section>
 
     <section class="sc-sec" id="axes">
@@ -83,6 +90,12 @@
         </div>
       </div>
 
+      <div class="sc-stage-nav" id="stage-nav" hidden>
+        <button type="button" class="sc-snav" id="snav-prev" aria-label="النتيجة السابقة">→</button>
+        <span class="sc-snav-i" id="snav-i" dir="ltr">1 / 1</span>
+        <button type="button" class="sc-snav" id="snav-next" aria-label="النتيجة التالية">←</button>
+        <span class="sc-snav-hint">الأسهم للتنقل · F لملء الشاشة · Esc للخروج</span>
+      </div>
       <div class="sc-count">
         <span id="count"></span>
         <button type="button" class="sc-reset" id="reset" hidden>إعادة ضبط</button>

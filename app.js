@@ -47,6 +47,7 @@ let DATA = null;
 let AXES = AXES_FALLBACK;
 let ITEMS = [];
 let FIG_LOC = {};
+let PIPE = null;
 
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v == null ? '' : v)
@@ -76,6 +77,76 @@ function flatten(data) {
 
 /* ---------- render ---------- */
 
+/* ---------- verification (derived from data.json only) ---------- */
+
+const normTxt = (v) => String(v == null ? '' : v).toLowerCase().replace(/[^0-9a-z.]+/g, '');
+const numsOf = (v) => (String(v == null ? '' : v).match(/\d+(?:\.\d+)?/g) || []);
+
+function inQuoteTok(p, quote) {
+  const tok = numsOf(p.value)[0];
+  if (!tok) return false;
+  const rx = new RegExp('(^|[^0-9.])' + tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^0-9]|$)');
+  return rx.test(quote);
+}
+
+function verifyOf(it) {
+  const quote = String(it.evidence_quote || '');
+  const v = it.verification || {};
+  const verdict = String(it.confidence || '') === 'literal_match' || String(v.literal_check || '') === 'matches';
+  const hasVerdict = Boolean(it.confidence) || Boolean(v.literal_check);
+  let pts = (it.question.data_points || []).filter((p) => p.source_url === it.source_url);
+  const matched = pts.filter((p) => inQuoteTok(p, quote));
+  if (matched.length) pts = matched;
+  const literal = hasVerdict ? verdict : (Boolean(quote.trim()) && matched.length > 0);
+  return { literal, quote, pts };
+}
+
+function dataPointsTotal(data) {
+  return (data.questions || []).reduce((n, q) => n + ((q.data_points || []).length), 0);
+}
+
+function splitCounts() {
+  let lit = 0;
+  ITEMS.forEach((it) => { if (verifyOf(it).literal) lit += 1; });
+  return { lit, total: ITEMS.length, needs: ITEMS.length - lit };
+}
+
+function renderOpener(data) {
+  const q = (data.questions || []).length;
+  const findings = ITEMS.length;
+  const nums = dataPointsTotal(data);
+  const srcs = (data.sources || []).length;
+  const axes = AXES.length;
+  const el = $('opener');
+  if (!el) return;
+  el.innerHTML = `النظام قرأ <bdi dir="ltr">${esc(num(srcs))}</bdi> ورقة منشورة، وطلّع
+    <bdi dir="ltr">${esc(num(axes))}</bdi> محاور و<bdi dir="ltr">${esc(num(q))}</bdi> أسئلة
+    و<bdi dir="ltr">${esc(num(findings))}</bdi> نتيجة و<bdi dir="ltr">${esc(num(nums))}</bdi> رقم منسوب لمصدره.`;
+}
+
+function renderProvenance(data) {
+  const el = $('prov');
+  if (!el) return;
+  const { lit, total, needs } = splitCounts();
+  const pct = total ? Math.round((lit / total) * 100) : 0;
+  const sample = data.sample === true;
+  el.innerHTML = `
+    <div class="sc-prov-cell sc-prov-what">
+      <span class="sc-prov-l">إيه اللي قدامك</span>
+      <span class="sc-prov-v">مخرجات تشغيل آلي: كل نتيجة وراها اقتباس حرفي من ملخص ورقة منشورة، وكل رقم مربوط بمصدره. المطابقة بتتحسب من نص الاقتباس نفسه.</span>
+    </div>
+    <div class="sc-prov-cell">
+      <span class="sc-prov-l">تاريخ التشغيل</span>
+      <span class="sc-prov-v"><bdi dir="ltr">${esc(fmtDate(data.generated_at))}</bdi>${sample ? ' <span class="sc-prov-tag">بيانات تجريبية</span>' : ''}</span>
+    </div>
+    <div class="sc-prov-cell sc-prov-split">
+      <span class="sc-prov-l">المطابقة الحرفية</span>
+      <span class="sc-prov-v"><bdi dir="ltr">${esc(num(lit))}</bdi> من <bdi dir="ltr">${esc(num(total))}</bdi> نتيجة مطابق حرفيًا</span>
+      <span class="sc-prov-bar" aria-hidden="true"><i style="width:${pct}%"></i></span>
+      <span class="sc-prov-sub"><bdi dir="ltr">${esc(num(needs))}</bdi> نتيجة محتاجة تحقق، وكل واحدة معلّمة في كرتها</span>
+    </div>`;
+}
+
 function renderHeader(data) {
   const sample = data.sample === true;
   $('samplePill').hidden = !sample;
@@ -87,7 +158,7 @@ function renderHeader(data) {
   const s = data.stats || {};
   const findings = ITEMS.length;
   const sources = (data.sources || []).length;
-  const points = ITEMS.reduce((n, it) => n + ((it.question.data_points || []).filter((p) => p.source_url === it.source_url).length), 0);
+  const points = dataPointsTotal(data);
   const codes = (data.questions || []).reduce((n, q) => n + (q.code_references || []).length, 0);
   const cells = [
     [AXES.length, 'محاور'],
@@ -113,7 +184,10 @@ function renderPipeline() {
   $('pipe').innerHTML = `
     <div class="sc-pipe-top">
       <div class="sc-track" role="tablist" aria-label="مراحل الوركفلو">${track}</div>
-      <button type="button" class="sc-play" id="play">إيقاف</button>
+      <span class="sc-pipe-actions">
+        <button type="button" class="sc-play" id="tour">جولة على المراحل</button>
+        <button type="button" class="sc-play" id="play">إيقاف</button>
+      </span>
     </div>
     <div class="sc-detail" id="detail"></div>`;
 
@@ -155,8 +229,16 @@ function renderPipeline() {
   });
   $('play').addEventListener('click', () => { if (timer) stop(); else start(); });
 
+  PIPE = {
+    count: STAGES.length,
+    get: () => active,
+    select: (i) => { active = i; paint(); stop(); },
+    resume: () => start(),
+  };
+
   paint();
   start();
+  wireTour();
 }
 
 function renderAxes() {
@@ -249,15 +331,27 @@ function syncFilters() {
 
 function card(it) {
   const a = axisMeta(it.axis);
-  const points = (it.question.data_points || []).filter((p) => p.source_url === it.source_url);
-  const codes = (it.question.code_references || []).filter((c) => c.source_url === it.source_url);
+  const v = verifyOf(it);
+  const pts = v.pts;
+  const main = pts[0];
+  const rest = pts.slice(1);
   const open = state.open.has(it.key);
 
-  const dp = points.length ? `<ul class="sc-dps">${points.map((p) =>
+  const numHtml = main
+    ? `<span class="sc-num" dir="ltr"><bdi class="sc-num-v">${esc(main.value)}</bdi><bdi class="sc-num-u">${esc(main.unit || '')}</bdi></span>`
+    : `<span class="sc-num sc-num-none">بدون رقم في الملخص</span>`;
+  const propHtml = main ? `<span class="sc-num-p" dir="ltr">${esc(main.property)}</span>` : '';
+  const ctxHtml = main && main.context ? `<span class="sc-num-c">${esc(main.context)}</span>` : '';
+  const vf = v.literal
+    ? '<span class="sc-vf sc-vf-ok">مطابق حرفيًا</span>'
+    : '<span class="sc-vf sc-vf-warn">يحتاج تحقق</span>';
+
+  const dp = rest.length ? `<ul class="sc-dps">${rest.map((p) =>
     `<li class="sc-dp"><bdi class="sc-dp-v" dir="ltr">${esc(p.value)}${p.unit ? ' ' + esc(p.unit) : ''}</bdi>
      <span class="sc-dp-p" dir="ltr">${esc(p.property)}</span>
      ${p.context ? `<span class="sc-dp-c">${esc(p.context)}</span>` : ''}</li>`).join('')}</ul>` : '';
 
+  const codes = (it.question.code_references || []).filter((c) => c.source_url === it.source_url);
   const cd = codes.length ? `<div class="sc-codes">${codes.map((c) =>
     `<div class="sc-code">
        <span class="sc-code-id" dir="ltr">${esc(c.code)}</span>
@@ -272,10 +366,14 @@ function card(it) {
       <p class="sc-q"><span class="sc-extra-l">السؤال</span>${esc(it.question.question_ar)}</p>
     </div>` : '';
 
-  return `<article class="sc-card">
+  return `<article class="sc-card" data-key="${esc(it.key)}">
     <div class="sc-card-top">
       <span class="sc-chip" dir="ltr">${esc(a ? a.code : '—')}</span>
       <span class="sc-badge sc-badge-${esc(it.confidence)}">${esc(CONF_AR[it.confidence] || it.confidence)}</span>
+    </div>
+    <div class="sc-numrow">
+      ${numHtml}
+      <div class="sc-numside">${propHtml}${ctxHtml}${vf}</div>
     </div>
     <p class="sc-finding">${esc(it.finding_ar)}</p>
     <blockquote class="sc-quote" dir="ltr" lang="en">${esc(it.evidence_quote)}</blockquote>
@@ -306,6 +404,9 @@ function applyFilters() {
   $('reset').hidden = !dirty;
   $('empty').hidden = shown.length > 0;
   $('grid').innerHTML = shown.map(card).join('');
+  SHOWN = shown.map((it) => it.key);
+  if (P.i >= SHOWN.length) P.i = 0;
+  paintStage();
   document.querySelectorAll('.sc-more').forEach((b) => {
     b.addEventListener('click', () => {
       const k = b.dataset.key;
@@ -374,6 +475,133 @@ function renderFigures(data) {
   $('nav-figures').hidden = false;
 }
 
+/* ---------- guided tour over the pipeline ---------- */
+
+const TOUR = { on: false, i: 0 };
+
+function tourPaint() {
+  const bar = $('tourbar');
+  if (!bar || !PIPE) return;
+  if (!TOUR.on) { bar.hidden = true; return; }
+  const s = STAGES[TOUR.i];
+  bar.hidden = false;
+  bar.innerHTML = `
+    <span class="sc-tour-n" dir="ltr">${TOUR.i + 1} / ${STAGES.length}</span>
+    <span class="sc-tour-body"><b>${esc(s.nameAr)}</b> — ${esc(s.does)}</span>
+    <span class="sc-tour-keys"><span class="sc-tour-guard">قاعدة: ${esc(s.guard)}</span></span>
+    <span class="sc-tour-btns">
+      <button type="button" class="sc-tour-btn" id="tour-prev">السابق</button>
+      <button type="button" class="sc-tour-btn sc-tour-next" id="tour-next">${TOUR.i + 1 === STAGES.length ? 'إنهاء' : 'التالي'}</button>
+      <button type="button" class="sc-tour-btn sc-tour-x" id="tour-x">إغلاق</button>
+    </span>`;
+  PIPE.select(TOUR.i);
+  $('tour-prev').addEventListener('click', () => { if (TOUR.i > 0) { TOUR.i -= 1; tourPaint(); } });
+  $('tour-next').addEventListener('click', () => {
+    if (TOUR.i + 1 < STAGES.length) { TOUR.i += 1; tourPaint(); } else { tourStop(); }
+  });
+  $('tour-x').addEventListener('click', tourStop);
+}
+
+function tourStart() {
+  TOUR.on = true; TOUR.i = 0; tourPaint();
+  const bar = $('tourbar');
+  if (bar) bar.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+
+function tourStop() {
+  TOUR.on = false;
+  const bar = $('tourbar');
+  if (bar) bar.hidden = true;
+  if (PIPE) PIPE.resume();
+}
+
+function wireTour() {
+  const btn = $('tour');
+  if (btn) btn.addEventListener('click', () => { if (TOUR.on) tourStop(); else tourStart(); });
+  document.addEventListener('keydown', (ev) => {
+    if (!TOUR.on) return;
+    const tag = (ev.target && ev.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown') { ev.preventDefault(); if (TOUR.i + 1 < STAGES.length) { TOUR.i += 1; tourPaint(); } }
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp') { ev.preventDefault(); if (TOUR.i > 0) { TOUR.i -= 1; tourPaint(); } }
+    if (ev.key === 'Escape') tourStop();
+  });
+}
+
+/* ---------- presenter mode ---------- */
+
+let SHOWN = [];
+const P = { on: false, i: 0 };
+
+function paintStage() {
+  const cards = Array.from(document.querySelectorAll('.sc-card'));
+  const total = cards.length;
+  if (P.i > total - 1) P.i = Math.max(0, total - 1);
+  cards.forEach((c, i) => c.classList.toggle('is-stage', i === P.i));
+  const nav = $('stage-nav');
+  if (nav) {
+    nav.hidden = !P.on || !total;
+    const ind = $('snav-i');
+    if (ind) ind.textContent = `${total ? P.i + 1 : 0} / ${total}`;
+  }
+}
+
+function stepStage(delta) {
+  const total = document.querySelectorAll('.sc-card').length;
+  if (!total) return;
+  P.i = (P.i + delta + total) % total;
+  paintStage();
+  const active = document.querySelector('.sc-card.is-stage');
+  if (active) {
+    const r = active.getBoundingClientRect();
+    if (r.top < 60 || r.bottom > window.innerHeight) {
+      active.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  }
+}
+
+function setPresenter(on) {
+  P.on = Boolean(on);
+  document.body.classList.toggle('sc-presenter', P.on);
+  const btn = $('present-btn');
+  if (btn) {
+    btn.textContent = P.on ? 'خروج من وضع العرض' : 'وضع العرض';
+    btn.setAttribute('aria-pressed', String(P.on));
+  }
+  if (!P.on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+  paintStage();
+  if (P.on) {
+    const first = document.querySelector('.sc-card');
+    if (first) first.scrollIntoView({ block: 'start' });
+  }
+}
+
+function wirePresenter() {
+  const btn = $('present-btn');
+  if (btn) btn.addEventListener('click', () => setPresenter(!P.on));
+  const prev = $('snav-prev');
+  const next = $('snav-next');
+  if (prev) prev.addEventListener('click', () => stepStage(-1));
+  if (next) next.addEventListener('click', () => stepStage(1));
+  document.addEventListener('keydown', (ev) => {
+    const tag = (ev.target && ev.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || ev.target.isContentEditable) return;
+    if (ev.key === 'f' || ev.key === 'F') {
+      if (document.fullscreenElement) {
+        if (document.exitFullscreen) document.exitFullscreen();
+      } else if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen();
+      }
+      return;
+    }
+    if (ev.key === 'p' || ev.key === 'P') { setPresenter(!P.on); return; }
+    if (ev.key === 'Escape' && P.on) { setPresenter(false); return; }
+    if (!P.on) return;
+    if (ev.key === 'ArrowLeft' || ev.key === 'ArrowDown' || ev.key === 'PageDown') { ev.preventDefault(); stepStage(1); }
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp' || ev.key === 'PageUp') { ev.preventDefault(); stepStage(-1); }
+  });
+}
+
 function renderSources() {
   const list = (DATA.sources || []).slice().sort((x, y) => (y.year || 0) - (x.year || 0));
   $('sourcesTitle').textContent = `${list.length} مصدر، كلهم بروابط`;
@@ -432,6 +660,9 @@ async function load() {
   });
 
   renderHeader(data);
+  renderOpener(data);
+  renderProvenance(data);
+  wirePresenter();
   renderPipeline();
   renderAxes();
   renderFilters();
