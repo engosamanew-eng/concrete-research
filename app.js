@@ -46,6 +46,7 @@ const state = { axis: 'all', conf: 'all', type: 'all', q: '', open: new Set() };
 let DATA = null;
 let AXES = AXES_FALLBACK;
 let ITEMS = [];
+let FIG_LOC = {};
 
 const $ = (id) => document.getElementById(id);
 const esc = (v) => String(v == null ? '' : v)
@@ -280,6 +281,7 @@ function card(it) {
     <blockquote class="sc-quote" dir="ltr" lang="en">${esc(it.evidence_quote)}</blockquote>
     ${dp}
     ${cd}
+    ${it.figure_id ? `<a class="sc-fig-link" href="#fig-${esc(String(it.figure_id).replace(/[^a-zA-Z0-9_-]/g, ''))}">شاهد ${esc(FIG_LOC[it.figure_id] || 'الشكل')} ↗</a>` : ''}
     <div class="sc-src">
       <a class="sc-src-title" href="${esc(safeUrl(it.source_url))}" target="_blank" rel="noreferrer noopener" dir="ltr" lang="en">${esc(it.source_title)}</a>
       <span class="sc-src-meta"><bdi dir="ltr">${esc(it.year)}</bdi><span class="sc-dot" aria-hidden="true">·</span>${esc(TYPE_AR[it.study_type] || it.study_type)}<span class="sc-dot" aria-hidden="true">·</span><a class="sc-doi" href="${esc(safeUrl(it.source_url))}" target="_blank" rel="noreferrer noopener">DOI</a></span>
@@ -311,6 +313,65 @@ function applyFilters() {
       applyFilters();
     });
   });
+}
+
+const mediaUrl = (u) => {
+  const v = String(u || '').trim();
+  if (!v) return '';
+  if (/^(https?:)?\/\//i.test(v)) return v;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(v)) return '#';
+  return v.replace(/^\.\//, '');
+};
+
+/* ---------- figures ---------- */
+
+const LIC_SHORT = (l) => String(l || '').trim();
+
+function renderFigures(data) {
+  const list = (Array.isArray(data.figures) ? data.figures : [])
+    .filter((f) => f && (f.caption_ar || f.source_url));
+  const sec = $('figures');
+  if (!list.length) {
+    sec.hidden = true;
+    $('nav-figures').hidden = true;
+    const sk = $('sources-kicker');
+    if (sk) sk.textContent = '05 / SOURCES';
+    return;
+  }
+  const sk2 = $('sources-kicker');
+  if (sk2) sk2.textContent = '06 / SOURCES';
+  $('figures-grid').innerHTML = list.map((f, i) => {
+    const id = 'fig-' + String(f.id || i + 1).replace(/[^a-zA-Z0-9_-]/g, '');
+    const hosted = Boolean(f.url);
+    const isVideo = f.type === 'video';
+    const doi = safeUrl(f.source_url);
+    const media = hosted
+      ? `<figure class="sc-fig-media">
+           <img src="${esc(mediaUrl(isVideo ? (f.poster_url || f.url) : f.url))}" alt="${esc(f.caption_ar || 'شكل من الورقة')}">
+           ${isVideo ? '<span class="sc-fig-play" aria-hidden="true">▶</span>' : ''}
+         </figure>`
+      : '';
+    const loc = f.locator ? `<span class="sc-fig-loc" dir="ltr">${esc(f.locator)}</span>` : '';
+    const kind = `<span class="sc-fig-kind">${isVideo ? 'مقطع فيديو من الورقة' : 'شكل من الورقة'}</span>`;
+    const orig = f.caption_original
+      ? `<p class="sc-fig-orig" dir="ltr" lang="en">${esc(f.caption_original)}</p>` : '';
+    const lic = f.license
+      ? `<span class="sc-fig-lic${/^(cc|public|pd)/i.test(String(f.license)) ? ' sc-fig-lic-ok' : ''}">${esc(LIC_SHORT(f.license))}</span>` : '';
+    const year = f.year ? `<span class="sc-fig-year" dir="ltr">${esc(f.year)}</span>` : '';
+    return `<article class="sc-fig" id="${esc(id)}">
+      ${media}
+      <div class="sc-fig-top">${loc}${year}${kind}</div>
+      <p class="sc-fig-cap">${esc(f.caption_ar || '')}</p>
+      ${orig}
+      <div class="sc-fig-credit">
+        <span class="sc-fig-from"><span class="sc-fig-from-l">من الورقة</span><a href="${esc(doi)}" target="_blank" rel="noreferrer noopener" dir="ltr" lang="en">${esc(f.source_title || f.source_url)}</a></span>
+        ${lic}
+      </div>
+      <a class="sc-fig-open" href="${esc(doi)}" target="_blank" rel="noreferrer noopener">${hosted ? 'الورقة الأصلية' : 'الشكل في الورقة الأصلية'} ↗</a>
+    </article>`;
+  }).join('');
+  sec.hidden = false;
+  $('nav-figures').hidden = false;
 }
 
 function renderSources() {
@@ -365,12 +426,17 @@ async function load() {
   DATA = data;
   if (Array.isArray(data.axes) && data.axes.length) AXES = data.axes;
   ITEMS = flatten(data);
+  FIG_LOC = {};
+  (Array.isArray(data.figures) ? data.figures : []).forEach((f, i) => {
+    if (f && f.id) FIG_LOC[f.id] = f.locator || 'الشكل';
+  });
 
   renderHeader(data);
   renderPipeline();
   renderAxes();
   renderFilters();
   applyFilters();
+  renderFigures(data);
   renderSources();
   renderFooter();
 
