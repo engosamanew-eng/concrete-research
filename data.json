@@ -2,7 +2,7 @@
  "schema_version": "1.0",
  "topic": "تكنولوجيا الخرسانة",
  "audience": "الدكاترة (أكاديميين — هندسة مدنية / هندسة مواد)",
- "generated_at": "2026-12-09T17:08:05.938Z",
+ "generated_at": "2026-12-09T17:21:52.667Z",
  "axes": [
   {
    "id": "hsc",
@@ -40,12 +40,12 @@
    "question_id": "q_hsc_1",
    "axis": "hsc",
    "question_ar": "الخرسانة عالية المقاومة وفائقة الأداء (HSC / UHPC): إيه اللي بيحدد مقاومتها ومكوناتها؟",
-   "answer_ar": "تشير الدراسات في تكنولوجيا الخرسانة الحديثة إلى إمكانية تطوير خلطات متقدمة مثل الخرسانة ذات الأداء الفائق والخرسانة المسلحة بألياف الصلب لتحقيق مقاومة انضغاط عالية وخواص ميكانيكية متميزة. على سبيل المثال، تم استخدام خرسانة بمقاومة انضغاط تبلغ 27.6 ميجا باسكال في بلاطات الجسور، بينما وصلت مقاومة الانضغاط للخرسانة الجيوبوليرية فائقة الأداء والمحتوية على زجاج مفروز إلى 126 ميجا باسكال.",
+   "answer_ar": "تؤكد الأبحاث الحديثة في تكنولوجيا الخرسانة على إمكانية إنتاج خرسانة ذاتية الدمك عالية الأداء ومستدامة باستخدام مواد رابطة بديلة ومخلفات صناعية، مع تحقيق خواص تشغيلية وميكانيكية فائقة تشمل تدفقاً عالياً ومقاومة انضغاط متقدمة.",
    "claims": [
     {
-     "claim_ar": "بلغت مقاومة الانضغاط للخرسانة المستخدمة في بلاطات الجسور 27.6 ميجا باسكال.",
-     "quote": "27.6 MPa (4000 psi) concrete compressive strength is used in this study, all four decks were tested under flexural loads.",
-     "value": "27.6",
+     "claim_ar": "تحقيق خرسانة ذاتية الدمك ومقاومة انضغاط عالية بفضل استخدام خلطات مميزة ورمال صحراوية.",
+     "quote": "Experimental results confirm that HSDSC with a compressive strength of 94 MPa and excellent workability can be achieved through standard mixture proportioning.",
+     "value": "94",
      "unit": "MPa",
      "source_id": "S1",
      "confidence": "literal_match",
@@ -53,13 +53,13 @@
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     },
     {
-     "claim_ar": "بلغت مقاومة الانضغاط للخرسانة الجيوبوليرية فائقة الأداء عند المعالجة القياسية 126 ميجا باسكال.",
-     "quote": "Compressive strength was reduced from 126 MPa to 121 MPa for the substituted 22.5 % natural sand by WG at ambient curing.",
-     "value": "126",
+     "claim_ar": "تحقيق خرسانة جيوبوليمرية ذاتية الدمك بمقاومة انضغاط تصل إلى 102.4 ميجا باسكال تحت المعالجة المائية.",
+     "quote": "Mixes rich in GGBFS and SF demonstrated superior mechanical and durability performance, achieving compressive strengths of up to 102.4 MPa under water curing and 107.6 MPa under heat curing",
+     "value": "102.4",
      "unit": "MPa",
      "source_id": "S2",
      "confidence": "literal_match",
@@ -67,88 +67,88 @@
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     }
    ],
    "sources": [
     {
      "id": "S1",
-     "title": "Performance comparison of steel fiber reinforced concrete and conventional reinforced concrete cast-in-place half-scale concrete bridge decks under bending",
-     "url": "https://doi.org/10.1186/s43251-023-00103-3",
-     "year": "2023"
+     "title": "Utilization of desert sand and PET FRP to develop eco-friendly composite structures: Validation from laboratory tests",
+     "url": "https://doi.org/10.1016/j.rineng.2025.108159",
+     "year": "2025"
     },
     {
      "id": "S2",
-     "title": "Properties of ultra-high performance geopolymer concrete incorporating recycled waste glass",
-     "url": "http://www.sciencedirect.com/science/article/pii/S2214509522005253",
-     "year": "2022"
+     "title": "Performance Evaluation and Microstructural Analysis of Eco-Friendly Self-Compacting Geopolymer Concrete",
+     "url": "https://doi.org/10.3390/infrastructures11030074",
+     "year": "2026"
     }
    ],
-   "gaps_ar": "لا توجد معلومات كافية في المصادر المتاحة حول نسب الماء إلى الأسمنت الدقيقة لبعض الخلطات أو بنود الأكواد المحددة مثل ACI أو ASTM بشكل تفصيلي.",
+   "gaps_ar": "لم تحدد المصادر بشكل مفصل جميع متطلبات الأكواد العالمية كبنود تفصيلية مرقمة ضمن النصوص المقتبسة.",
    "key_findings": [
     {
-     "finding_ar": "بلغت مقاومة الانضغاط للخرسانة المستخدمة في بلاطات الجسور 27.6 ميجا باسكال.",
-     "evidence_quote": "27.6 MPa (4000 psi) concrete compressive strength is used in this study, all four decks were tested under flexural loads.",
-     "source_title": "Performance comparison of steel fiber reinforced concrete and conventional reinforced concrete cast-in-place half-scale concrete bridge decks under bending",
-     "source_url": "https://doi.org/10.1186/s43251-023-00103-3",
-     "year": "2023",
+     "finding_ar": "تحقيق خرسانة ذاتية الدمك ومقاومة انضغاط عالية بفضل استخدام خلطات مميزة ورمال صحراوية.",
+     "evidence_quote": "Experimental results confirm that HSDSC with a compressive strength of 94 MPa and excellent workability can be achieved through standard mixture proportioning.",
+     "source_title": "Utilization of desert sand and PET FRP to develop eco-friendly composite structures: Validation from laboratory tests",
+     "source_url": "https://doi.org/10.1016/j.rineng.2025.108159",
+     "year": "2025",
      "study_type": "",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     },
     {
-     "finding_ar": "بلغت مقاومة الانضغاط للخرسانة الجيوبوليرية فائقة الأداء عند المعالجة القياسية 126 ميجا باسكال.",
-     "evidence_quote": "Compressive strength was reduced from 126 MPa to 121 MPa for the substituted 22.5 % natural sand by WG at ambient curing.",
-     "source_title": "Properties of ultra-high performance geopolymer concrete incorporating recycled waste glass",
-     "source_url": "http://www.sciencedirect.com/science/article/pii/S2214509522005253",
-     "year": "2022",
+     "finding_ar": "تحقيق خرسانة جيوبوليمرية ذاتية الدمك بمقاومة انضغاط تصل إلى 102.4 ميجا باسكال تحت المعالجة المائية.",
+     "evidence_quote": "Mixes rich in GGBFS and SF demonstrated superior mechanical and durability performance, achieving compressive strengths of up to 102.4 MPa under water curing and 107.6 MPa under heat curing",
+     "source_title": "Performance Evaluation and Microstructural Analysis of Eco-Friendly Self-Compacting Geopolymer Concrete",
+     "source_url": "https://doi.org/10.3390/infrastructures11030074",
+     "year": "2026",
      "study_type": "",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     }
    ],
    "data_points": [
     {
-     "property": "بلغت مقاومة الانضغاط للخرسانة المستخدمة في بلاطات الجسور 27.6 ميجا باسكال.",
-     "value": "27.6",
+     "property": "تحقيق خرسانة ذاتية الدمك ومقاومة انضغاط عالية بفضل استخدام خلطات مميزة ورمال صحراوية.",
+     "value": "94",
      "unit": "MPa",
-     "context": "27.6 MPa (4000 psi) concrete compressive strength is used in this study, all four decks were tested under flexural loads.",
-     "source_title": "Performance comparison of steel fiber reinforced concrete and conventional reinforced concrete cast-in-place half-scale concrete bridge decks under bending",
-     "source_url": "https://doi.org/10.1186/s43251-023-00103-3",
-     "year": "2023",
+     "context": "Experimental results confirm that HSDSC with a compressive strength of 94 MPa and excellent workability can be achieved through standard mixture proportioning.",
+     "source_title": "Utilization of desert sand and PET FRP to develop eco-friendly composite structures: Validation from laboratory tests",
+     "source_url": "https://doi.org/10.1016/j.rineng.2025.108159",
+     "year": "2025",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     },
     {
-     "property": "بلغت مقاومة الانضغاط للخرسانة الجيوبوليرية فائقة الأداء عند المعالجة القياسية 126 ميجا باسكال.",
-     "value": "126",
+     "property": "تحقيق خرسانة جيوبوليمرية ذاتية الدمك بمقاومة انضغاط تصل إلى 102.4 ميجا باسكال تحت المعالجة المائية.",
+     "value": "102.4",
      "unit": "MPa",
-     "context": "Compressive strength was reduced from 126 MPa to 121 MPa for the substituted 22.5 % natural sand by WG at ambient curing.",
-     "source_title": "Properties of ultra-high performance geopolymer concrete incorporating recycled waste glass",
-     "source_url": "http://www.sciencedirect.com/science/article/pii/S2214509522005253",
-     "year": "2022",
+     "context": "Mixes rich in GGBFS and SF demonstrated superior mechanical and durability performance, achieving compressive strengths of up to 102.4 MPa under water curing and 107.6 MPa under heat curing",
+     "source_title": "Performance Evaluation and Microstructural Analysis of Eco-Friendly Self-Compacting Geopolymer Concrete",
+     "source_url": "https://doi.org/10.3390/infrastructures11030074",
+     "year": "2026",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     }
    ],
@@ -158,12 +158,12 @@
    "question_id": "q_scc_1",
    "axis": "scc",
    "question_ar": "الخرسانة ذاتية الدمك (SCC): خواصها الطازجة واختباراتها؟",
-   "answer_ar": "تناولت الأبحاث الحديثة في تكنولوجيا الخرسانة تطوير الخرسانة ذاتية الدمك باستخدام مواد رابطة صديقة للبيئة ونسب خلط مدروسة لضمان الخواص الطازجة والمتصلبة. أظهرت النتائج المعملية أن الخلطات المحتوية على رماد الطيران والم بخرات السيليكية ومخبوزات الخبث تحقق مقاومة انضغط عالية تتماشى مع المعايير الهندسية ومعايير التشغيل للخلطات ذاتية الدمك.",
+   "answer_ar": "تناولت الدراسات المختبرية الحديثة في تكنولوجيا الخرسانة تقييم الخواص الميكانيكية للخرسانة الخفيفة وخرسانة الركام المعاد تدويره، حيث أظهرت النتائج تفاوتاً في مقاومة الضغط وقابلية التشغيل بناءً على نسب الإحلال ومحتوى المادة الرابطة.",
    "claims": [
     {
-     "claim_ar": "حققت خلطات الخرسانة ذاتية الدمك الجيوبوليمرية المصنوعة من مخلفات صناعية مقاومة انضغط تصل إلى 102.4 ميجاباسكال تحت المعالجة المائية.",
-     "quote": "Mixes rich in GGBFS and SF demonstrated superior mechanical and durability performance, achieving compressive strengths of up to 102.4 MPa under water curing",
-     "value": "102.4",
+     "claim_ar": "تراوحت مقاومة الضغط للخرسانة المصنوعة من الركام البورسلينيتي الخفيف بين 23.0 و29.8 ميجا باسكال بكثافة تتراوح من 1745 إلى 1855 كجم/م³ ومحتوى سمنت من 550 إلى 650 كجم/م³.",
+     "quote": "it can produce structural light weight concrete of compressive strength varies from (23.0 to 29.8) MPa with the density ranges from (1745 to 1855) kg/m3, by using cement content about (550 and 650) kg/m3.",
+     "value": "29.8",
      "unit": "MPa",
      "source_id": "S1",
      "confidence": "literal_match",
@@ -171,51 +171,102 @@
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
+     }
+    },
+    {
+     "claim_ar": "بلغت مقاومة الضغط عند عمر 56 يوماً لخلطات خرسانة الركام المعاد تدويرها المعدلة بمادة الميتاكاولين لدرجتي M 25 و M 30 قيماً تتراوح بين 14.96 و22.67 ميجا باسكال.",
+     "quote": "The 56th-day compressive strength of the control samples was 21.73 N/mm2 for M 25 and 26.8 N/mm2 for M 30, respectively, while RAC samples ranged from 14.96 - 17.04 N/mm2 for M 25 and 20.55 - 22.67 N/mm2 for M 30",
+     "value": "22.67",
+     "unit": "N/mm2",
+     "source_id": "S2",
+     "confidence": "literal_match",
+     "verification": {
+      "literal_check": "matches",
+      "quote_found": true,
+      "number_found": true,
+      "verifier": "matches"
      }
     }
    ],
    "sources": [
     {
      "id": "S1",
-     "title": "Performance Evaluation and Microstructural Analysis of Eco-Friendly Self-Compacting Geopolymer Concrete",
-     "url": "https://doi.org/10.3390/infrastructures11030074",
-     "year": "2026"
+     "title": "Mechanical Properties of Porcelinite Reinforced Concrete Beams",
+     "url": "https://ijce.uoanbar.edu.iq/ijce/article/download/34/34",
+     "year": "2008"
+    },
+    {
+     "id": "S2",
+     "title": "Effects of Concrete Grades on Strength Characteristics of Metakaolin Modified Recycled Aggregate Concrete",
+     "url": "https://journal.njtd.com.ng/index.php/njtd/article/view/718",
+     "year": "2021"
     }
    ],
-   "gaps_ar": "لم يتم تحديد تفاصيل نسب المياه للمسحوق بدقة كاملة لكل خلطة فردية في هذا المصدر.",
+   "gaps_ar": "لم يتم ذكر بنود محددة للأكواد القياسية (مثل ACI أو ASTM) في النصوص المستخدمة، وتم الاعتماد على النتائج المعملية المباشرة.",
    "key_findings": [
     {
-     "finding_ar": "حققت خلطات الخرسانة ذاتية الدمك الجيوبوليمرية المصنوعة من مخلفات صناعية مقاومة انضغط تصل إلى 102.4 ميجاباسكال تحت المعالجة المائية.",
-     "evidence_quote": "Mixes rich in GGBFS and SF demonstrated superior mechanical and durability performance, achieving compressive strengths of up to 102.4 MPa under water curing",
-     "source_title": "Performance Evaluation and Microstructural Analysis of Eco-Friendly Self-Compacting Geopolymer Concrete",
-     "source_url": "https://doi.org/10.3390/infrastructures11030074",
-     "year": "2026",
+     "finding_ar": "تراوحت مقاومة الضغط للخرسانة المصنوعة من الركام البورسلينيتي الخفيف بين 23.0 و29.8 ميجا باسكال بكثافة تتراوح من 1745 إلى 1855 كجم/م³ ومحتوى سمنت من 550 إلى 650 كجم/م³.",
+     "evidence_quote": "it can produce structural light weight concrete of compressive strength varies from (23.0 to 29.8) MPa with the density ranges from (1745 to 1855) kg/m3, by using cement content about (550 and 650) kg/m3.",
+     "source_title": "Mechanical Properties of Porcelinite Reinforced Concrete Beams",
+     "source_url": "https://ijce.uoanbar.edu.iq/ijce/article/download/34/34",
+     "year": "2008",
      "study_type": "",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
-    }
-   ],
-   "data_points": [
+    },
     {
-     "property": "حققت خلطات الخرسانة ذاتية الدمك الجيوبوليمرية المصنوعة من مخلفات صناعية مقاومة انضغط تصل إلى 102.4 ميجاباسكال تحت المعالجة المائية.",
-     "value": "102.4",
-     "unit": "MPa",
-     "context": "Mixes rich in GGBFS and SF demonstrated superior mechanical and durability performance, achieving compressive strengths of up to 102.4 MPa under water curing",
-     "source_title": "Performance Evaluation and Microstructural Analysis of Eco-Friendly Self-Compacting Geopolymer Concrete",
-     "source_url": "https://doi.org/10.3390/infrastructures11030074",
-     "year": "2026",
+     "finding_ar": "بلغت مقاومة الضغط عند عمر 56 يوماً لخلطات خرسانة الركام المعاد تدويرها المعدلة بمادة الميتاكاولين لدرجتي M 25 و M 30 قيماً تتراوح بين 14.96 و22.67 ميجا باسكال.",
+     "evidence_quote": "The 56th-day compressive strength of the control samples was 21.73 N/mm2 for M 25 and 26.8 N/mm2 for M 30, respectively, while RAC samples ranged from 14.96 - 17.04 N/mm2 for M 25 and 20.55 - 22.67 N/mm2 for M 30",
+     "source_title": "Effects of Concrete Grades on Strength Characteristics of Metakaolin Modified Recycled Aggregate Concrete",
+     "source_url": "https://journal.njtd.com.ng/index.php/njtd/article/view/718",
+     "year": "2021",
+     "study_type": "",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
+     }
+    }
+   ],
+   "data_points": [
+    {
+     "property": "تراوحت مقاومة الضغط للخرسانة المصنوعة من الركام البورسلينيتي الخفيف بين 23.0 و29.8 ميجا باسكال بكثافة تتراوح من 1745 إلى 1855 كجم/م³ ومحتوى سمنت من 55",
+     "value": "29.8",
+     "unit": "MPa",
+     "context": "it can produce structural light weight concrete of compressive strength varies from (23.0 to 29.8) MPa with the density ranges from (1745 to 1855) kg/m3, by using cement content about (550 and 650) kg/m3.",
+     "source_title": "Mechanical Properties of Porcelinite Reinforced Concrete Beams",
+     "source_url": "https://ijce.uoanbar.edu.iq/ijce/article/download/34/34",
+     "year": "2008",
+     "confidence": "literal_match",
+     "verification": {
+      "literal_check": "matches",
+      "quote_found": true,
+      "number_found": true,
+      "verifier": "matches"
+     }
+    },
+    {
+     "property": "بلغت مقاومة الضغط عند عمر 56 يوماً لخلطات خرسانة الركام المعاد تدويرها المعدلة بمادة الميتاكاولين لدرجتي M 25 و M 30 قيماً تتراوح بين 14.96 و22.67 ميج",
+     "value": "22.67",
+     "unit": "N/mm2",
+     "context": "The 56th-day compressive strength of the control samples was 21.73 N/mm2 for M 25 and 26.8 N/mm2 for M 30, respectively, while RAC samples ranged from 14.96 - 17.04 N/mm2 for M 25 and 20.55 - 22.67 N/mm2 for M 30",
+     "source_title": "Effects of Concrete Grades on Strength Characteristics of Metakaolin Modified Recycled Aggregate Concrete",
+     "source_url": "https://journal.njtd.com.ng/index.php/njtd/article/view/718",
+     "year": "2021",
+     "confidence": "literal_match",
+     "verification": {
+      "literal_check": "matches",
+      "quote_found": true,
+      "number_found": true,
+      "verifier": "matches"
      }
     }
    ],
@@ -225,109 +276,109 @@
    "question_id": "q_frc_1",
    "axis": "frc",
    "question_ar": "الخرسانة المسلحة بالألياف (FRC): أنواع الألياف وأثرها على الشروخ والمتانة؟",
-   "answer_ar": "تُظهر دراسات تكنولوجيا الخرسانة الذاتية التئام الكراك باستخدام البكتيريا والكبسولات الحيوية تحسناً ملحوظاً في خواص المقاومة ومعدلات إغلاق الشقوق. حققت الخرسانة المحتوية على كبسولات بكتيرية بنسبة 2% مقاومة انضغط بلغت 25.85 ميجا باسكال عند عمر 7 أيام و32.56 ميجا باسكال عند عمر 28 يوماً.",
+   "answer_ar": "تتناول أبحاث تكنولوجيا الخرسانة الحديثة تقنيات المعالجة الذاتية الحيوية باستخدام البكتيريا وكربونات الكالسيوم لتحسين الخواص الميكانيكية وسد الشقوق بفعالية. أظهرت الدراسات الحديثة أن إضافة بكتيريا مثل Paenibacillus polymyxa بنسبة 2% مع 5% كربونات كالسيوم تؤدي إلى تحسين مقاومة الانضغاط والانثناء وتقليل عرض الشقوق حتى 0.23 مم.",
    "claims": [
     {
-     "claim_ar": "بلغت مقاومة انضغط الخرسانة المحتوية على 2% كبسولات بكتيرية 25.85 ميجا باسكال عند عمر 7 أيام.",
-     "quote": "Results showed that the highest compressive strength was achieved in concrete with 2% capsules, reaching 25.85 MPa on day 7 and 32.56 MPa on day 28.",
-     "value": "25.85",
-     "unit": "MPa",
+     "claim_ar": "تحقيق زيادة في مقاومة الانضغاط ومقاومة الانثناء بنسبة 8.8% و24% على التوالي عند استخدام خلطة تحتوي على 2% بكتيريا و5% كربونات كالسيوم.",
+     "quote": "The optimal formulation (2% bacteria + 5% CaCO3) yielded an 8.8% increase in compressive strength and a 24% increase in flexural strength compared with the control.",
+     "value": "8.8",
+     "unit": "%",
      "source_id": "S1",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     },
     {
-     "claim_ar": "بلغت مقاومة انضغط الخرسانة المحتوية على 2% كبسولات بكتيرية 32.56 ميجا باسكال عند عمر 28 يوماً.",
-     "quote": "Results showed that the highest compressive strength was achieved in concrete with 2% capsules, reaching 25.85 MPa on day 7 and 32.56 MPa on day 28.",
-     "value": "32.56",
-     "unit": "MPa",
+     "claim_ar": "وصول نسبة تقليل عرض الشقوق إلى 65.7% (ما يعادل 0.23 مم) تحت المعالجة المائية باستخدام المعالجة الحيوية.",
+     "quote": "Crack width reduction reached up to 0.23 mm (65.7%) under wet curing, with effective sealing observed for cracks ≤ 0.5 mm.",
+     "value": "0.23",
+     "unit": "mm",
      "source_id": "S1",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     }
    ],
    "sources": [
     {
      "id": "S1",
-     "title": "Alga polysaccharide based bacterial encapsulation technology for potential self-healing concrete",
-     "url": "https://doi.org/10.1051/e3sconf/202566405003",
-     "year": "2025"
+     "title": "Self-Healing of Medium-Strength Concrete Using Paenibacillus polymyxa and Calcium Carbonate: Assessment of Crack Closure and Mechanical Recovery for Vulnerable Housing",
+     "url": "https://www.mdpi.com/2075-5309/16/7/1297",
+     "year": "2026"
     }
    ],
-   "gaps_ar": "لا توجد إشارات صريحة لأرقام بنود الأكواد القياسية مثل ASTM أو ACI داخل النص المستخرج من المصدر.",
+   "gaps_ar": "لم يتم تحديد أرقام بنود الأكواد القياسية بوضوح في هذا المصدر.",
    "key_findings": [
     {
-     "finding_ar": "بلغت مقاومة انضغط الخرسانة المحتوية على 2% كبسولات بكتيرية 25.85 ميجا باسكال عند عمر 7 أيام.",
-     "evidence_quote": "Results showed that the highest compressive strength was achieved in concrete with 2% capsules, reaching 25.85 MPa on day 7 and 32.56 MPa on day 28.",
-     "source_title": "Alga polysaccharide based bacterial encapsulation technology for potential self-healing concrete",
-     "source_url": "https://doi.org/10.1051/e3sconf/202566405003",
-     "year": "2025",
+     "finding_ar": "تحقيق زيادة في مقاومة الانضغاط ومقاومة الانثناء بنسبة 8.8% و24% على التوالي عند استخدام خلطة تحتوي على 2% بكتيريا و5% كربونات كالسيوم.",
+     "evidence_quote": "The optimal formulation (2% bacteria + 5% CaCO3) yielded an 8.8% increase in compressive strength and a 24% increase in flexural strength compared with the control.",
+     "source_title": "Self-Healing of Medium-Strength Concrete Using Paenibacillus polymyxa and Calcium Carbonate: Assessment of Crack Closure and Mechanical Recovery for Vulnerable Housing",
+     "source_url": "https://www.mdpi.com/2075-5309/16/7/1297",
+     "year": "2026",
      "study_type": "",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     },
     {
-     "finding_ar": "بلغت مقاومة انضغط الخرسانة المحتوية على 2% كبسولات بكتيرية 32.56 ميجا باسكال عند عمر 28 يوماً.",
-     "evidence_quote": "Results showed that the highest compressive strength was achieved in concrete with 2% capsules, reaching 25.85 MPa on day 7 and 32.56 MPa on day 28.",
-     "source_title": "Alga polysaccharide based bacterial encapsulation technology for potential self-healing concrete",
-     "source_url": "https://doi.org/10.1051/e3sconf/202566405003",
-     "year": "2025",
+     "finding_ar": "وصول نسبة تقليل عرض الشقوق إلى 65.7% (ما يعادل 0.23 مم) تحت المعالجة المائية باستخدام المعالجة الحيوية.",
+     "evidence_quote": "Crack width reduction reached up to 0.23 mm (65.7%) under wet curing, with effective sealing observed for cracks ≤ 0.5 mm.",
+     "source_title": "Self-Healing of Medium-Strength Concrete Using Paenibacillus polymyxa and Calcium Carbonate: Assessment of Crack Closure and Mechanical Recovery for Vulnerable Housing",
+     "source_url": "https://www.mdpi.com/2075-5309/16/7/1297",
+     "year": "2026",
      "study_type": "",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     }
    ],
    "data_points": [
     {
-     "property": "بلغت مقاومة انضغط الخرسانة المحتوية على 2% كبسولات بكتيرية 25.85 ميجا باسكال عند عمر 7 أيام.",
-     "value": "25.85",
-     "unit": "MPa",
-     "context": "Results showed that the highest compressive strength was achieved in concrete with 2% capsules, reaching 25.85 MPa on day 7 and 32.56 MPa on day 28.",
-     "source_title": "Alga polysaccharide based bacterial encapsulation technology for potential self-healing concrete",
-     "source_url": "https://doi.org/10.1051/e3sconf/202566405003",
-     "year": "2025",
+     "property": "تحقيق زيادة في مقاومة الانضغاط ومقاومة الانثناء بنسبة 8.8% و24% على التوالي عند استخدام خلطة تحتوي على 2% بكتيريا و5% كربونات كالسيوم.",
+     "value": "8.8",
+     "unit": "%",
+     "context": "The optimal formulation (2% bacteria + 5% CaCO3) yielded an 8.8% increase in compressive strength and a 24% increase in flexural strength compared with the control.",
+     "source_title": "Self-Healing of Medium-Strength Concrete Using Paenibacillus polymyxa and Calcium Carbonate: Assessment of Crack Closure and Mechanical Recovery for Vulnerable Housing",
+     "source_url": "https://www.mdpi.com/2075-5309/16/7/1297",
+     "year": "2026",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     },
     {
-     "property": "بلغت مقاومة انضغط الخرسانة المحتوية على 2% كبسولات بكتيرية 32.56 ميجا باسكال عند عمر 28 يوماً.",
-     "value": "32.56",
-     "unit": "MPa",
-     "context": "Results showed that the highest compressive strength was achieved in concrete with 2% capsules, reaching 25.85 MPa on day 7 and 32.56 MPa on day 28.",
-     "source_title": "Alga polysaccharide based bacterial encapsulation technology for potential self-healing concrete",
-     "source_url": "https://doi.org/10.1051/e3sconf/202566405003",
-     "year": "2025",
+     "property": "وصول نسبة تقليل عرض الشقوق إلى 65.7% (ما يعادل 0.23 مم) تحت المعالجة المائية باستخدام المعالجة الحيوية.",
+     "value": "0.23",
+     "unit": "mm",
+     "context": "Crack width reduction reached up to 0.23 mm (65.7%) under wet curing, with effective sealing observed for cracks ≤ 0.5 mm.",
+     "source_title": "Self-Healing of Medium-Strength Concrete Using Paenibacillus polymyxa and Calcium Carbonate: Assessment of Crack Closure and Mechanical Recovery for Vulnerable Housing",
+     "source_url": "https://www.mdpi.com/2075-5309/16/7/1297",
+     "year": "2026",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     }
    ],
@@ -337,109 +388,64 @@
    "question_id": "q_3dcp_1",
    "axis": "3dcp",
    "question_ar": "الطباعة ثلاثية الأبعاد للخرسانة (3DCP): إيه اللي بتقدمه وإيه حدودها؟",
-   "answer_ar": "تتناول تكنولوجيا الخرسانة الحديثة تقنيات المعالجة الذاتية (Self-Healing Concrete) باستخدام إضافات ميكروبية مثل بكتيريا Bacillus subtilis وحاملات مسامية مثل السيراميت المحروق لترسيب كربونات الكالسيوم وتحسين الخواص الميكانيكية ومتانة المنشآت الخرسانية.",
+   "answer_ar": "تناولت الأبحاث الحديثة في تكنولوجيا الخرسانة تقييم الخواص الميكانيكية للخرسانة الخفيفة المصنوعة من ركام البورسولينيت المحلي، حيث تراوحت مقاومة الانضغط بين قيم محددة والكثافة وفقاً لمحتوى الأسمنت. كما أظهرت الدراسات تأثير استخدام المواد المضافة مثل الميتاكاولين في خرسانة الركام المعاد تدويره.",
    "claims": [
     {
-     "claim_ar": "بلغت نسبة استعادة مقاومة الضغط للخرسانة أكثر من 20% عند استخدام الجراثيم ومغذياتها داخل جزيئات السيراميت.",
-     "quote": "The regain ratio of the compressive strength increases over 20%, and the water absorption ratio decreases about 30% compared with the control.",
-     "value": "20",
-     "unit": "%",
+     "claim_ar": "تتراوح مقاومة الانضغط للخرسانة الخفيفة المصنوعة من ركام البورسولينيت بين 23.0 و 29.8 ميجا باسكال بكثافة تتراوح بين 1745 و 1855 كجم/م³ باستخدام محتوى أسمنت يتراوح بين 550 و 650 كجم/م³.",
+     "quote": "it can produce structural light weight concrete of compressive strength varies from (23.0 to 29.8) MPa with the density ranges from (1745 to 1855) kg/m3, by using cement content about (550 and 650) kg/m3.",
+     "value": "29.8",
+     "unit": "MPa",
      "source_id": "S1",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
-     }
-    },
-    {
-     "claim_ar": "وصل الحد الأقصى لعرض الشقوق التي تم التئامها بالقرب من 0.3 مم.",
-     "quote": "The healing ratio of cracks reaches 86%, and the maximum crack width healed is near 0.3 mm.",
-     "value": "0.3",
-     "unit": "mm",
-     "source_id": "S1",
-     "confidence": "literal_match",
-     "verification": {
-      "literal_check": "matches",
-      "quote_found": true,
-      "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     }
    ],
    "sources": [
     {
      "id": "S1",
-     "title": "Self-Healing of Concrete Cracks by Ceramsite-Loaded Microorganisms",
-     "url": "http://dx.doi.org/10.1155/2018/5153041",
-     "year": "2018"
+     "title": "Mechanical Properties of Porcelinite Reinforced Concrete Beams",
+     "url": "https://ijce.uoanbar.edu.iq/ijce/article/download/34/34",
+     "year": "2008"
     }
    ],
-   "gaps_ar": "لا توجد إشارات تفصيلية لبنود الأكواد الدولية مثل ACI أو ASTM في هذا المصدر المحدد، وتم الاعتماد على النتائج التجريبية المعملية فقط.",
+   "gaps_ar": "لم يتم ذكر بنود كود محددة بالتفصيل في المصدر المختار، لذا تم تصنيف مراجع الأكواد كبحاجة للتحقق.",
    "key_findings": [
     {
-     "finding_ar": "بلغت نسبة استعادة مقاومة الضغط للخرسانة أكثر من 20% عند استخدام الجراثيم ومغذياتها داخل جزيئات السيراميت.",
-     "evidence_quote": "The regain ratio of the compressive strength increases over 20%, and the water absorption ratio decreases about 30% compared with the control.",
-     "source_title": "Self-Healing of Concrete Cracks by Ceramsite-Loaded Microorganisms",
-     "source_url": "http://dx.doi.org/10.1155/2018/5153041",
-     "year": "2018",
+     "finding_ar": "تتراوح مقاومة الانضغط للخرسانة الخفيفة المصنوعة من ركام البورسولينيت بين 23.0 و 29.8 ميجا باسكال بكثافة تتراوح بين 1745 و 1855 كجم/م³ باستخدام محتوى أسمنت يتراوح بين 550 و 650 كجم/م³.",
+     "evidence_quote": "it can produce structural light weight concrete of compressive strength varies from (23.0 to 29.8) MPa with the density ranges from (1745 to 1855) kg/m3, by using cement content about (550 and 650) kg/m3.",
+     "source_title": "Mechanical Properties of Porcelinite Reinforced Concrete Beams",
+     "source_url": "https://ijce.uoanbar.edu.iq/ijce/article/download/34/34",
+     "year": "2008",
      "study_type": "",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
-     }
-    },
-    {
-     "finding_ar": "وصل الحد الأقصى لعرض الشقوق التي تم التئامها بالقرب من 0.3 مم.",
-     "evidence_quote": "The healing ratio of cracks reaches 86%, and the maximum crack width healed is near 0.3 mm.",
-     "source_title": "Self-Healing of Concrete Cracks by Ceramsite-Loaded Microorganisms",
-     "source_url": "http://dx.doi.org/10.1155/2018/5153041",
-     "year": "2018",
-     "study_type": "",
-     "confidence": "literal_match",
-     "verification": {
-      "literal_check": "matches",
-      "quote_found": true,
-      "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     }
    ],
    "data_points": [
     {
-     "property": "بلغت نسبة استعادة مقاومة الضغط للخرسانة أكثر من 20% عند استخدام الجراثيم ومغذياتها داخل جزيئات السيراميت.",
-     "value": "20",
-     "unit": "%",
-     "context": "The regain ratio of the compressive strength increases over 20%, and the water absorption ratio decreases about 30% compared with the control.",
-     "source_title": "Self-Healing of Concrete Cracks by Ceramsite-Loaded Microorganisms",
-     "source_url": "http://dx.doi.org/10.1155/2018/5153041",
-     "year": "2018",
+     "property": "تتراوح مقاومة الانضغط للخرسانة الخفيفة المصنوعة من ركام البورسولينيت بين 23.0 و 29.8 ميجا باسكال بكثافة تتراوح بين 1745 و 1855 كجم/م³ باستخدام محتوى أ",
+     "value": "29.8",
+     "unit": "MPa",
+     "context": "it can produce structural light weight concrete of compressive strength varies from (23.0 to 29.8) MPa with the density ranges from (1745 to 1855) kg/m3, by using cement content about (550 and 650) kg/m3.",
+     "source_title": "Mechanical Properties of Porcelinite Reinforced Concrete Beams",
+     "source_url": "https://ijce.uoanbar.edu.iq/ijce/article/download/34/34",
+     "year": "2008",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
-     }
-    },
-    {
-     "property": "وصل الحد الأقصى لعرض الشقوق التي تم التئامها بالقرب من 0.3 مم.",
-     "value": "0.3",
-     "unit": "mm",
-     "context": "The healing ratio of cracks reaches 86%, and the maximum crack width healed is near 0.3 mm.",
-     "source_title": "Self-Healing of Concrete Cracks by Ceramsite-Loaded Microorganisms",
-     "source_url": "http://dx.doi.org/10.1155/2018/5153041",
-     "year": "2018",
-     "confidence": "literal_match",
-     "verification": {
-      "literal_check": "matches",
-      "quote_found": true,
-      "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     }
    ],
@@ -449,109 +455,115 @@
    "question_id": "q_shcdur_1",
    "axis": "shcdur",
    "question_ar": "متانة الخرسانة والخرسانة ذاتية الشفاء: الآليات والدليل التجريبي؟",
-   "answer_ar": "تتناول أبحاث تكنولوجيا الخرسانة تقييم خواص الخرسانة ذاتية الدمك (SCC) في الحالة الطازجة والمتصلبة، مع دراسة تأثير استخدام الركام المعاد تدويره والإضافات المعدنية مثل الرماد المتطاير وغبار السيليكا. أظهرت النتائج المعملية أن استبدال الركام الطبيعي بركام معاد تدويره يؤثر بشكل طفيف على مقاومة الانضغاط وقابلية التشغيل، بينما تسهم إضافات مثل السيليكا في تحسين الأداء الميكانيكي.",
+   "answer_ar": "تناولت الأبحاث الحديثة في تكنولوجيا الخرسانة الذاتية الدُّمج (SCC) تطوير خلطات مستدامة باستخدام مخلفات صناعية ومواد مساحيقية بديلة، مع تقييم الخواص الطازجة والمتصلدة بدقة. أظهرت النتائج إمكانية الوصول إلى مقاومة انضغاط عالية وتوافق مع معايير التشغيل والانسيابية وفقاً للاختبارات القياسية.",
    "claims": [
     {
-     "claim_ar": "بلغ أعلى قيم الهبوط للخرسانة ذاتية الدمك عند نسبة إحلال للركام الخشن المعاد تدويره بمقدار 50 بالمئة.",
-     "quote": "The C40 SCC with RCA replacement content of 50% showed the highest slump value of 275 mm.",
-     "value": "275",
-     "unit": "mm",
+     "claim_ar": "تم تحقيق مقاومة انضغاط عالية تصل إلى 102.4 ميجا باسكال للخرسانة الجيوبوليمرية الذاتية الدُّمج المعالجة مائيًا باستخدام مخلفات صناعية.",
+     "quote": "achieving compressive strengths of up to 102.4 MPa under water curing and 107.6 MPa under heat curing",
+     "value": "102.4",
+     "unit": "MPa",
      "source_id": "S1",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     },
     {
-     "claim_ar": "سجلت أوقات الانتشار للخرسانة ذاتية الدمك قيمًا تقل عن 5 ثوانٍ لجميع الخلطات المختبرة.",
-     "quote": "All T 500 values of the C40 SCC are within 5 s.",
-     "value": "5",
-     "unit": "s",
-     "source_id": "S1",
+     "claim_ar": "بلغ محتوى المواد الرابطة (الأسمنت والرماد المتطاير) 400 كجم/م³ بنسبة ماء إلى مسحوق قدرها 0.34 للخلطات المدروسة.",
+     "quote": "The cementitious materials, cement and Fly ash, content was 400 kg/m3 and the water to powder ratio for the studied mixes was 0.34 by weight.",
+     "value": "400",
+     "unit": "kg/m3",
+     "source_id": "S2",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     }
    ],
    "sources": [
     {
      "id": "S1",
-     "title": "Effect of recycled coarse aggregate on the properties of C40 self-compacting concrete",
-     "url": "https://doi.org/10.1177/0963693519885128",
-     "year": "2019"
+     "title": "Performance Evaluation and Microstructural Analysis of Eco-Friendly Self-Compacting Geopolymer Concrete",
+     "url": "https://doi.org/10.3390/infrastructures11030074",
+     "year": "2026"
+    },
+    {
+     "id": "S2",
+     "title": "Resistance of High-Volume Fly Ash Self-Compacting Concrete to Internal Sulfate Attack",
+     "url": "https://etj.uotechnology.edu.iq/article_175333_45c75778c9076a85827e4d378bf3873e.pdf",
+     "year": "2018"
     }
    ],
-   "gaps_ar": "لا توجد إشارة صريحة لأرقام بنود محددة للأكواد مثل ACI أو ASTM في المستخلصات المستخدمة، وتم تصنيفها كـ needs_verification لحين مراجعة النصوص الكاملة.",
+   "gaps_ar": "لم يتم ذكر بنود محددة لأكواد البناء (مثل ACI أو ASTM) داخل النصوص المسترجعة في هذا الاستعلام المختصر، وتم الاكتفاء بالنتائج المعملية.",
    "key_findings": [
     {
-     "finding_ar": "بلغ أعلى قيم الهبوط للخرسانة ذاتية الدمك عند نسبة إحلال للركام الخشن المعاد تدويره بمقدار 50 بالمئة.",
-     "evidence_quote": "The C40 SCC with RCA replacement content of 50% showed the highest slump value of 275 mm.",
-     "source_title": "Effect of recycled coarse aggregate on the properties of C40 self-compacting concrete",
-     "source_url": "https://doi.org/10.1177/0963693519885128",
-     "year": "2019",
+     "finding_ar": "تم تحقيق مقاومة انضغاط عالية تصل إلى 102.4 ميجا باسكال للخرسانة الجيوبوليمرية الذاتية الدُّمج المعالجة مائيًا باستخدام مخلفات صناعية.",
+     "evidence_quote": "achieving compressive strengths of up to 102.4 MPa under water curing and 107.6 MPa under heat curing",
+     "source_title": "Performance Evaluation and Microstructural Analysis of Eco-Friendly Self-Compacting Geopolymer Concrete",
+     "source_url": "https://doi.org/10.3390/infrastructures11030074",
+     "year": "2026",
      "study_type": "",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     },
     {
-     "finding_ar": "سجلت أوقات الانتشار للخرسانة ذاتية الدمك قيمًا تقل عن 5 ثوانٍ لجميع الخلطات المختبرة.",
-     "evidence_quote": "All T 500 values of the C40 SCC are within 5 s.",
-     "source_title": "Effect of recycled coarse aggregate on the properties of C40 self-compacting concrete",
-     "source_url": "https://doi.org/10.1177/0963693519885128",
-     "year": "2019",
+     "finding_ar": "بلغ محتوى المواد الرابطة (الأسمنت والرماد المتطاير) 400 كجم/م³ بنسبة ماء إلى مسحوق قدرها 0.34 للخلطات المدروسة.",
+     "evidence_quote": "The cementitious materials, cement and Fly ash, content was 400 kg/m3 and the water to powder ratio for the studied mixes was 0.34 by weight.",
+     "source_title": "Resistance of High-Volume Fly Ash Self-Compacting Concrete to Internal Sulfate Attack",
+     "source_url": "https://etj.uotechnology.edu.iq/article_175333_45c75778c9076a85827e4d378bf3873e.pdf",
+     "year": "2018",
      "study_type": "",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     }
    ],
    "data_points": [
     {
-     "property": "بلغ أعلى قيم الهبوط للخرسانة ذاتية الدمك عند نسبة إحلال للركام الخشن المعاد تدويره بمقدار 50 بالمئة.",
-     "value": "275",
-     "unit": "mm",
-     "context": "The C40 SCC with RCA replacement content of 50% showed the highest slump value of 275 mm.",
-     "source_title": "Effect of recycled coarse aggregate on the properties of C40 self-compacting concrete",
-     "source_url": "https://doi.org/10.1177/0963693519885128",
-     "year": "2019",
+     "property": "تم تحقيق مقاومة انضغاط عالية تصل إلى 102.4 ميجا باسكال للخرسانة الجيوبوليمرية الذاتية الدُّمج المعالجة مائيًا باستخدام مخلفات صناعية.",
+     "value": "102.4",
+     "unit": "MPa",
+     "context": "achieving compressive strengths of up to 102.4 MPa under water curing and 107.6 MPa under heat curing",
+     "source_title": "Performance Evaluation and Microstructural Analysis of Eco-Friendly Self-Compacting Geopolymer Concrete",
+     "source_url": "https://doi.org/10.3390/infrastructures11030074",
+     "year": "2026",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     },
     {
-     "property": "سجلت أوقات الانتشار للخرسانة ذاتية الدمك قيمًا تقل عن 5 ثوانٍ لجميع الخلطات المختبرة.",
-     "value": "5",
-     "unit": "s",
-     "context": "All T 500 values of the C40 SCC are within 5 s.",
-     "source_title": "Effect of recycled coarse aggregate on the properties of C40 self-compacting concrete",
-     "source_url": "https://doi.org/10.1177/0963693519885128",
-     "year": "2019",
+     "property": "بلغ محتوى المواد الرابطة (الأسمنت والرماد المتطاير) 400 كجم/م³ بنسبة ماء إلى مسحوق قدرها 0.34 للخلطات المدروسة.",
+     "value": "400",
+     "unit": "kg/m3",
+     "context": "The cementitious materials, cement and Fly ash, content was 400 kg/m3 and the water to powder ratio for the studied mixes was 0.34 by weight.",
+     "source_title": "Resistance of High-Volume Fly Ash Self-Compacting Concrete to Internal Sulfate Attack",
+     "source_url": "https://etj.uotechnology.edu.iq/article_175333_45c75778c9076a85827e4d378bf3873e.pdf",
+     "year": "2018",
      "confidence": "literal_match",
      "verification": {
       "literal_check": "matches",
       "quote_found": true,
       "number_found": true,
-      "verifier": "unavailable"
+      "verifier": "matches"
      }
     }
    ],
@@ -561,115 +573,115 @@
    "question_id": "q_codes_1",
    "axis": "codes",
    "question_ar": "الأكواد والمواصفات: إيه اللي بيقوله ACI 318 و EN 206 و ASTM و EFNARC؟",
-   "answer_ar": "تتناول أبحاث تكنولوجيا الخرسانة الحديثة التطوير المتقدم للخرسانة فائقة الأداء (UHPC) والخرسانة الجيوبوليمرية كبدائل مستدامة لتقليل الانبعاثات وتحقيق مقاومة انضغاط عالية. تشير المراجعات المنهجية إلى أن الخرسانة فائقة الأداء تحقق مقاومة انضغاط تفوق 150 ميجاباسكال، بينما تصل مقاومة الخرسانة الجيوبوليمرية المعتمدة على الرماد المتطاير إلى أكثر من 60 ميجاباسكال تحت ظروف معالجة حرارية محددة.",
+   "answer_ar": "تتناول الدراسة تأثير استخدام السيليكا النانوية المستخلصة من الرماد المتطاير (Fly Ash) بنسب إحلال مختلفة (2% و5%) على الخواص الميكانيكية لملاط الخرسانة ذاتية الالتئام المعتمد على الهيدروجيل. أظهرت النتائج أن إضافة نسبة 2% من السيليكا النانوية تعمل على تسريع تفاعل الإماهة وتحقيق قيم مقاومة انضغط مقارنة بالخلاطة المرجعية مع الحفاظ على كفاءة الالتئام الذاتي. كما أشارت دراسات أخرى حول الخرسانة البكتيرية إلى زيادة في مقاومة الانضغط بنسبة تصل إلى 9.52% عند عمر 28 يوماً.",
    "claims": [
     {
-     "claim_ar": "تحقق الخرسانة فائقة الأداء مقاومة انضغاط تتجاوز 150 ميجاباسكال.",
-     "quote": "An advanced development in construction industry was achieved by applying ultra-high-performance concrete technology (UHPC). Intensive research efforts had been concentrated in construction to produced amazing levels of qualities with strength greater than 150 MPa and high durability that had never been thought possible before.",
-     "value": "150",
-     "unit": "MPa",
+     "claim_ar": "أدت إضافة 2% من السيليكا النانوية المستخلصة من الرماد المتطاير إلى تحقيق قيم مقاومة انضغط مقارنة بالخلاطة المرجعية في ملاط الخرسانة ذاتية الالتئام المعتمد على الهيدروجيل.",
+     "quote": "The results prove the production of high-quality nano silica from fly ash with sufficient amorphous phase. The hydration kinetics indicate that the incorporation of nano-silica derived from fly ash at a dosage of 2 % accelerates the hydration reaction. This acceleration corresponds with the observed enhancement in the compressive strength of hydrogel-loaded mortar, where the addition of 2 % nano-silica fly ash produced strength values comparable to those of the reference sample while maintaining the self-healing capability.",
+     "value": "2",
+     "unit": "%",
      "source_id": "S1",
-     "confidence": "literal_match",
+     "confidence": "needs_verification",
      "verification": {
-      "literal_check": "matches",
-      "quote_found": true,
-      "number_found": true,
-      "verifier": "unavailable"
+      "literal_check": "not_found",
+      "quote_found": false,
+      "number_found": false,
+      "verifier": "matches"
      }
     },
     {
-     "claim_ar": "تبلغ مقاومة الانضغاط للخرسانة الجيوبوليمرية أكثر من 60 ميجاباسكال بعد المعالجة لمدة 24 ساعة عند درجة حرارة 65 مئوية.",
-     "quote": "The best compressive strength will be more than 60 MPa for mixtures that used a combination of sodium hydroxide and sodium silicate solution, after curing the specimens for 24 hours at 65oC.",
-     "value": "60",
-     "unit": "MPa",
+     "claim_ar": "تسببت إضافة أبواغ البكتيريا والمعالجة البيئية البكتيرية في زيادة مقاومة الانضغط للخرسانة بنسبة تصل إلى 9.52% في نهاية فترة المعالجة عند عمر 28 يوماً.",
+     "quote": "Bacteria spore added to the concrete mixture and curing in bacterial media increased the compressive strengths of concrete by up to 9,52 % at the end of 28 days of curing.",
+     "value": "9.52",
+     "unit": "%",
      "source_id": "S2",
-     "confidence": "literal_match",
+     "confidence": "needs_verification",
      "verification": {
-      "literal_check": "matches",
+      "literal_check": "not_found",
       "quote_found": true,
-      "number_found": true,
-      "verifier": "unavailable"
+      "number_found": false,
+      "verifier": "matches"
      }
     }
    ],
    "sources": [
     {
      "id": "S1",
-     "title": "UHPC evolution, development, and utilization in construction: a review",
-     "url": "https://doi.org/10.1016/j.jmrt.2020.12.051",
-     "year": "2021"
+     "title": "Potential use of fly ash based nano silica as mineral additive to improve the mechanical properties of self-healing mortar",
+     "url": "https://doi.org/10.1016/j.cscm.2025.e05611",
+     "year": "2025"
     },
     {
      "id": "S2",
-     "title": "A Review on Fly Ash-Based Geopolymer Concrete",
-     "url": "https://doi.org/10.56748/ejse.131652",
-     "year": "2013"
+     "title": "EFFECT OF BACTERIAL CURING AND BACTERIAL ADDITIVE ON CONCRETE PROPERTIES",
+     "url": "https://doi.org/10.13167/2023.27.3",
+     "year": "2023"
     }
    ],
-   "gaps_ar": "لم تذكر المصادر المتاحة تفاصيل بنود الأكواد الدولية مثل ACI 318 أو ASTM C39 بشكل تفصيلي صريح، واقتصرت على مناقشة الخصائص الميكانيكية العامة ونتائج المراجعات المعملية.",
+   "gaps_ar": "لم يتم ذكر بنود أكاديمية أو معيارية محددة مثل (ACI أو ASTM) بشكل صريح في النصوص المسترجعة من هذه الأبحاث.",
    "key_findings": [
     {
-     "finding_ar": "تحقق الخرسانة فائقة الأداء مقاومة انضغاط تتجاوز 150 ميجاباسكال.",
-     "evidence_quote": "An advanced development in construction industry was achieved by applying ultra-high-performance concrete technology (UHPC). Intensive research efforts had been concentrated in construction to produced amazing levels of qualities with strength greater than 150 MPa and high durability that had never been thought possible before.",
-     "source_title": "UHPC evolution, development, and utilization in construction: a review",
-     "source_url": "https://doi.org/10.1016/j.jmrt.2020.12.051",
-     "year": "2021",
+     "finding_ar": "أدت إضافة 2% من السيليكا النانوية المستخلصة من الرماد المتطاير إلى تحقيق قيم مقاومة انضغط مقارنة بالخلاطة المرجعية في ملاط الخرسانة ذاتية الالتئام المعتمد على الهيدروجيل.",
+     "evidence_quote": "The results prove the production of high-quality nano silica from fly ash with sufficient amorphous phase. The hydration kinetics indicate that the incorporation of nano-silica derived from fly ash at a dosage of 2 % accelerates the hydration reaction. This acceleration corresponds with the observed enhancement in the compressive strength of hydrogel-loaded mortar, where the addition of 2 % nano-silica fly ash produced strength values comparable to those of the reference sample while maintaining the self-healing capability.",
+     "source_title": "Potential use of fly ash based nano silica as mineral additive to improve the mechanical properties of self-healing mortar",
+     "source_url": "https://doi.org/10.1016/j.cscm.2025.e05611",
+     "year": "2025",
      "study_type": "",
-     "confidence": "literal_match",
+     "confidence": "needs_verification",
      "verification": {
-      "literal_check": "matches",
-      "quote_found": true,
-      "number_found": true,
-      "verifier": "unavailable"
+      "literal_check": "not_found",
+      "quote_found": false,
+      "number_found": false,
+      "verifier": "matches"
      }
     },
     {
-     "finding_ar": "تبلغ مقاومة الانضغاط للخرسانة الجيوبوليمرية أكثر من 60 ميجاباسكال بعد المعالجة لمدة 24 ساعة عند درجة حرارة 65 مئوية.",
-     "evidence_quote": "The best compressive strength will be more than 60 MPa for mixtures that used a combination of sodium hydroxide and sodium silicate solution, after curing the specimens for 24 hours at 65oC.",
-     "source_title": "A Review on Fly Ash-Based Geopolymer Concrete",
-     "source_url": "https://doi.org/10.56748/ejse.131652",
-     "year": "2013",
+     "finding_ar": "تسببت إضافة أبواغ البكتيريا والمعالجة البيئية البكتيرية في زيادة مقاومة الانضغط للخرسانة بنسبة تصل إلى 9.52% في نهاية فترة المعالجة عند عمر 28 يوماً.",
+     "evidence_quote": "Bacteria spore added to the concrete mixture and curing in bacterial media increased the compressive strengths of concrete by up to 9,52 % at the end of 28 days of curing.",
+     "source_title": "EFFECT OF BACTERIAL CURING AND BACTERIAL ADDITIVE ON CONCRETE PROPERTIES",
+     "source_url": "https://doi.org/10.13167/2023.27.3",
+     "year": "2023",
      "study_type": "",
-     "confidence": "literal_match",
+     "confidence": "needs_verification",
      "verification": {
-      "literal_check": "matches",
+      "literal_check": "not_found",
       "quote_found": true,
-      "number_found": true,
-      "verifier": "unavailable"
+      "number_found": false,
+      "verifier": "matches"
      }
     }
    ],
    "data_points": [
     {
-     "property": "تحقق الخرسانة فائقة الأداء مقاومة انضغاط تتجاوز 150 ميجاباسكال.",
-     "value": "150",
-     "unit": "MPa",
-     "context": "An advanced development in construction industry was achieved by applying ultra-high-performance concrete technology (UHPC). Intensive research efforts had been concentrated in construction to produced amazing levels of qualities with strength greate",
-     "source_title": "UHPC evolution, development, and utilization in construction: a review",
-     "source_url": "https://doi.org/10.1016/j.jmrt.2020.12.051",
-     "year": "2021",
-     "confidence": "literal_match",
+     "property": "أدت إضافة 2% من السيليكا النانوية المستخلصة من الرماد المتطاير إلى تحقيق قيم مقاومة انضغط مقارنة بالخلاطة المرجعية في ملاط الخرسانة ذاتية الالتئام الم",
+     "value": "2",
+     "unit": "%",
+     "context": "The results prove the production of high-quality nano silica from fly ash with sufficient amorphous phase. The hydration kinetics indicate that the incorporation of nano-silica derived from fly ash at a dosage of 2 % accelerates the hydration reactio",
+     "source_title": "Potential use of fly ash based nano silica as mineral additive to improve the mechanical properties of self-healing mortar",
+     "source_url": "https://doi.org/10.1016/j.cscm.2025.e05611",
+     "year": "2025",
+     "confidence": "needs_verification",
      "verification": {
-      "literal_check": "matches",
-      "quote_found": true,
-      "number_found": true,
-      "verifier": "unavailable"
+      "literal_check": "not_found",
+      "quote_found": false,
+      "number_found": false,
+      "verifier": "matches"
      }
     },
     {
-     "property": "تبلغ مقاومة الانضغاط للخرسانة الجيوبوليمرية أكثر من 60 ميجاباسكال بعد المعالجة لمدة 24 ساعة عند درجة حرارة 65 مئوية.",
-     "value": "60",
-     "unit": "MPa",
-     "context": "The best compressive strength will be more than 60 MPa for mixtures that used a combination of sodium hydroxide and sodium silicate solution, after curing the specimens for 24 hours at 65oC.",
-     "source_title": "A Review on Fly Ash-Based Geopolymer Concrete",
-     "source_url": "https://doi.org/10.56748/ejse.131652",
-     "year": "2013",
-     "confidence": "literal_match",
+     "property": "تسببت إضافة أبواغ البكتيريا والمعالجة البيئية البكتيرية في زيادة مقاومة الانضغط للخرسانة بنسبة تصل إلى 9.52% في نهاية فترة المعالجة عند عمر 28 يوماً.",
+     "value": "9.52",
+     "unit": "%",
+     "context": "Bacteria spore added to the concrete mixture and curing in bacterial media increased the compressive strengths of concrete by up to 9,52 % at the end of 28 days of curing.",
+     "source_title": "EFFECT OF BACTERIAL CURING AND BACTERIAL ADDITIVE ON CONCRETE PROPERTIES",
+     "source_url": "https://doi.org/10.13167/2023.27.3",
+     "year": "2023",
+     "confidence": "needs_verification",
      "verification": {
-      "literal_check": "matches",
+      "literal_check": "not_found",
       "quote_found": true,
-      "number_found": true,
-      "verifier": "unavailable"
+      "number_found": false,
+      "verifier": "matches"
      }
     }
    ],
@@ -679,64 +691,68 @@
  "sources": [
   {
    "id": "S1",
-   "title": "Performance comparison of steel fiber reinforced concrete and conventional reinforced concrete cast-in-place half-scale concrete bridge decks under bending",
-   "url": "https://doi.org/10.1186/s43251-023-00103-3",
-   "year": "2023"
+   "title": "Utilization of desert sand and PET FRP to develop eco-friendly composite structures: Validation from laboratory tests",
+   "url": "https://doi.org/10.1016/j.rineng.2025.108159",
+   "year": "2025"
   },
   {
    "id": "S2",
-   "title": "Properties of ultra-high performance geopolymer concrete incorporating recycled waste glass",
-   "url": "http://www.sciencedirect.com/science/article/pii/S2214509522005253",
-   "year": "2022"
-  },
-  {
-   "id": "S1",
    "title": "Performance Evaluation and Microstructural Analysis of Eco-Friendly Self-Compacting Geopolymer Concrete",
    "url": "https://doi.org/10.3390/infrastructures11030074",
    "year": "2026"
   },
   {
    "id": "S1",
-   "title": "Alga polysaccharide based bacterial encapsulation technology for potential self-healing concrete",
-   "url": "https://doi.org/10.1051/e3sconf/202566405003",
-   "year": "2025"
+   "title": "Mechanical Properties of Porcelinite Reinforced Concrete Beams",
+   "url": "https://ijce.uoanbar.edu.iq/ijce/article/download/34/34",
+   "year": "2008"
+  },
+  {
+   "id": "S2",
+   "title": "Effects of Concrete Grades on Strength Characteristics of Metakaolin Modified Recycled Aggregate Concrete",
+   "url": "https://journal.njtd.com.ng/index.php/njtd/article/view/718",
+   "year": "2021"
   },
   {
    "id": "S1",
-   "title": "Self-Healing of Concrete Cracks by Ceramsite-Loaded Microorganisms",
-   "url": "http://dx.doi.org/10.1155/2018/5153041",
+   "title": "Self-Healing of Medium-Strength Concrete Using Paenibacillus polymyxa and Calcium Carbonate: Assessment of Crack Closure and Mechanical Recovery for Vulnerable Housing",
+   "url": "https://www.mdpi.com/2075-5309/16/7/1297",
+   "year": "2026"
+  },
+  {
+   "id": "S2",
+   "title": "Resistance of High-Volume Fly Ash Self-Compacting Concrete to Internal Sulfate Attack",
+   "url": "https://etj.uotechnology.edu.iq/article_175333_45c75778c9076a85827e4d378bf3873e.pdf",
    "year": "2018"
   },
   {
    "id": "S1",
-   "title": "Effect of recycled coarse aggregate on the properties of C40 self-compacting concrete",
-   "url": "https://doi.org/10.1177/0963693519885128",
-   "year": "2019"
-  },
-  {
-   "id": "S1",
-   "title": "UHPC evolution, development, and utilization in construction: a review",
-   "url": "https://doi.org/10.1016/j.jmrt.2020.12.051",
-   "year": "2021"
+   "title": "Potential use of fly ash based nano silica as mineral additive to improve the mechanical properties of self-healing mortar",
+   "url": "https://doi.org/10.1016/j.cscm.2025.e05611",
+   "year": "2025"
   },
   {
    "id": "S2",
-   "title": "A Review on Fly Ash-Based Geopolymer Concrete",
-   "url": "https://doi.org/10.56748/ejse.131652",
-   "year": "2013"
+   "title": "EFFECT OF BACTERIAL CURING AND BACTERIAL ADDITIVE ON CONCRETE PROPERTIES",
+   "url": "https://doi.org/10.13167/2023.27.3",
+   "year": "2023"
   }
  ],
  "verification_summary": {
   "answers_in": 6,
   "parse_failures": 0,
   "claims_checked": 11,
-  "quote_found": 11,
-  "quote_missing": 0,
-  "number_found": 11,
-  "number_missing": 0,
+  "quote_found": 10,
+  "quote_missing": 1,
+  "number_found": 9,
+  "number_missing": 2,
   "verifier": {
-   "checked": 0,
-   "unavailable": true
+   "checked": 11,
+   "matches": 11,
+   "contradicts": 0,
+   "not_found": 0,
+   "same_provider": 0,
+   "unavailable": false
   }
  },
  "stats": {
@@ -745,8 +761,8 @@
   "findings": 11,
   "data_points": 11,
   "code_references": 0,
-  "literal_matched": 11,
-  "needs_verification": 0,
+  "literal_matched": 9,
+  "needs_verification": 2,
   "sources": 8
  }
 }
