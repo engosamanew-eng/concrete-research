@@ -1,0 +1,53 @@
+name: fix-names-2
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fix-names2.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename uploaded files
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for pair in \
+            "1-index.html:index.html" \
+            "2-app.js:app.js" \
+            "3-styles.css:styles.css" \
+            "4-data.json:data.json" \
+            "5-hero.jpg:hero.jpg" \
+            "6-card.jpg:card.jpg" \
+            "7-README.md:README.md" \
+            "8-psa-400-arabic.woff2:psa-400-arabic.woff2" \
+            "9-psa-600-arabic.woff2:psa-600-arabic.woff2" \
+            "10-psa-700-arabic.woff2:psa-700-arabic.woff2" \
+            "11-psa-400-latin.woff2:psa-400-latin.woff2" \
+            "12-psa-600-latin.woff2:psa-600-latin.woff2" \
+            "13-psa-700-latin.woff2:psa-700-latin.woff2" \
+            "14-psa-400-latin-ext.woff2:psa-400-latin-ext.woff2" \
+            "15-psa-600-latin-ext.woff2:psa-600-latin-ext.woff2" \
+            "16-psa-700-latin-ext.woff2:psa-700-latin-ext.woff2" \
+            "17-mono-400-latin.woff2:mono-400-latin.woff2" \
+            "18-mono-500-latin.woff2:mono-500-latin.woff2" \
+          ; do
+            src="${pair%%:*}"
+            dst="${pair##*:}"
+            if [ -f "$src" ]; then
+              if [ -f "$dst" ]; then git rm -q "$dst"; fi
+              git mv "$src" "$dst"
+            fi
+          done
+          git rm -q .github/workflows/fix-names.yml
+          git rm -q .github/workflows/fix-names2.yml
+          git commit -m "Fix uploaded file names"
+          git push
