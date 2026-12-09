@@ -152,7 +152,7 @@ function renderHeader(data) {
   $('samplePill').hidden = !sample;
   $('note').textContent = sample
     ? 'المصادر والأرقام والاقتباسات هنا حقيقية من ملخصات أوراق منشورة، والصياغة العربية ودرجات الثقة توضيحية، لحد ما الوركفلو يطلع نتايج التشغيل الكامل.'
-    : 'الصفحة بتتحدث تلقائيًا من مخرجات الوركفلو. كل رقم هنا جاي من تشغيل مسجل، وتاريخه تحت في آخر الصفحة.';
+    : 'كل رقم هنا جاي من تشغيل مسجل للوركفلو. الصفحة بتقرا ملف data.json، فبتعرض آخر تشغيل اتحمّل فيه، وتاريخه في شريط التشغيل فوق.';
   $('limits-sample').hidden = !sample;
 
   const s = data.stats || {};
@@ -616,8 +616,7 @@ function renderSources() {
   $('sources-list').innerHTML = list.map((s) =>
     `<li class="sc-source">
        <a href="${esc(safeUrl(s.url))}" target="_blank" rel="noreferrer noopener" dir="ltr" lang="en">${esc(s.title)}</a>
-       <span class="sc-source-meta"><bdi dir="ltr">${esc(s.year)}</bdi><span class="sc-dot" aria-hidden="true">·</span>
-         <span class="sc-badge sc-badge-${esc(s.confidence)}">${esc(CONF_AR[s.confidence] || s.confidence)}</span></span>
+       <span class="sc-source-meta"><bdi dir="ltr">${esc(s.year)}</bdi>${CONF_AR[s.confidence] ? `<span class="sc-dot" aria-hidden="true">·</span><span class="sc-badge sc-badge-${esc(s.confidence)}">${esc(CONF_AR[s.confidence])}</span>` : ''}</span>
      </li>`).join('');
 }
 
