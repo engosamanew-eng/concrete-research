@@ -1,0 +1,595 @@
+{
+ "schema_version": "1.0",
+ "sample": true,
+ "topic": "تكنولوجيا الخرسانة المتقدمة",
+ "audience": "أعضاء هيئة التدريس — الهندسة المدنية وتكنولوجيا المواد",
+ "generated_at": "2026-12-09T14:30:00Z",
+ "axes": [
+  {
+   "id": "hsc",
+   "code": "HSC / UHPC",
+   "name_ar": "خرسانة عالية وفائقة الأداء",
+   "name_en": "High & Ultra-High Performance Concrete"
+  },
+  {
+   "id": "scc",
+   "code": "SCC",
+   "name_ar": "خرسانة ذاتية الدمك",
+   "name_en": "Self-Compacting Concrete"
+  },
+  {
+   "id": "frc",
+   "code": "FRC",
+   "name_ar": "خرسانة مسلحة بالألياف",
+   "name_en": "Fiber-Reinforced Concrete"
+  },
+  {
+   "id": "3dcp",
+   "code": "3DCP",
+   "name_ar": "طباعة خرسانية ثلاثية الأبعاد",
+   "name_en": "3D Concrete Printing"
+  },
+  {
+   "id": "shcdur",
+   "code": "SHC / DUR",
+   "name_ar": "الالتئام الذاتي والمتانة",
+   "name_en": "Self-Healing & Durability"
+  },
+  {
+   "id": "codes",
+   "code": "CODES",
+   "name_ar": "الأكواد والمواصفات",
+   "name_en": "ACI · EN · ASTM · EFNARC"
+  }
+ ],
+ "stats": {
+  "questions": 7,
+  "findings": 14,
+  "data_points": 22,
+  "code_references": 4,
+  "sources": 12
+ },
+ "questions": [
+  {
+   "question_id": "q_hsc_1",
+   "question_ar": "إيه اللي بيرفع مقاومة الخرسانة فائقة الأداء، وإيه تمنه في التشغيل؟",
+   "search_terms_en": "ultra-high performance concrete compressive strength admixture",
+   "answer_ar": "المقاومة فوق 150 ميجاباسكال بتيجي من نسبة ماء منخفضة جدًا ومحتوى عالي من المواد الأسمنتية، والإضافات النانوية أو البدائل المعدنية بتزود أو تنزل المقاومة بنسب قابلة للقياس، والتكلفة والطاقة هي الحد الحقيقي.",
+   "key_findings": [
+    {
+     "finding_ar": "تغليف الأنابيب النانوية الكربونية بطبقة سيليكا نانوية ليفية (CNT/DFNS) قلل لزوجة الخلطة والحاجة للملدن الفائق، ورفع مقاومة الضغط 18% مقارنة بالأنابيب النانوية لوحدها.",
+     "evidence_quote": "Additionally, concrete with CNT/DFNS exhibited an 18 % increase in compressive strength compared to CNTs-only concrete.",
+     "source_title": "CNT/DFNS nanoparticles as a valuable admixture for ultrahigh-performance concrete",
+     "source_url": "https://doi.org/10.1016/j.rineng.2025.104084",
+     "year": 2025,
+     "study_type": "laboratory",
+     "confidence": "medium"
+    },
+    {
+     "finding_ar": "استبدال جزء من السيليكا فيوم والأسمنت بمسحوق الزجاج والحجر الجيري نزّل المقاومة، لكن كل الخلطات عدّت 150 ميجاباسكال عند 90 يوم، والفراغات فضلت أقل من 5% في اليوم السابع.",
+     "evidence_quote": "The research reveals that, despite the optimized blends exhibiting lower compressive strength values, all mixes surpass the 150 MPa threshold for cylindrical samples at the 90-day mark.",
+     "source_title": "ANOVA-guided assessment of waste glass and limestone powder influence on ultra-high-performance concrete properties",
+     "source_url": "https://doi.org/10.1016/j.cscm.2024.e03231",
+     "year": 2024,
+     "study_type": "laboratory",
+     "confidence": "medium"
+    }
+   ],
+   "data_points": [
+    {
+     "property": "compressive strength",
+     "value": "+18",
+     "unit": "%",
+     "context": "مقارنة بالأنابيب النانوية وحدها",
+     "source_title": "CNT/DFNS nanoparticles as a valuable admixture for ultrahigh-performance concrete",
+     "source_url": "https://doi.org/10.1016/j.rineng.2025.104084",
+     "year": 2025,
+     "confidence": "medium"
+    },
+    {
+     "property": "compressive strength",
+     "value": "> 150",
+     "unit": "MPa",
+     "context": "أسطوانات، 90 يوم، كل الخلطات",
+     "source_title": "ANOVA-guided assessment of waste glass and limestone powder influence on ultra-high-performance concrete properties",
+     "source_url": "https://doi.org/10.1016/j.cscm.2024.e03231",
+     "year": 2024,
+     "confidence": "medium"
+    },
+    {
+     "property": "air voids",
+     "value": "< 5",
+     "unit": "%",
+     "context": "7 أيام",
+     "source_title": "ANOVA-guided assessment of waste glass and limestone powder influence on ultra-high-performance concrete properties",
+     "source_url": "https://doi.org/10.1016/j.cscm.2024.e03231",
+     "year": 2024,
+     "confidence": "medium"
+    }
+   ],
+   "code_references": [
+    {
+     "code": "ACI 239",
+     "clause": "غير مذكور",
+     "requirement_ar": "معامل مرونة UHPC لازم يحقق معايير ACI 239",
+     "source_url": "https://doi.org/10.1016/j.cscm.2024.e03231",
+     "status": "needs_verification"
+    }
+   ],
+   "confidence_note_ar": "الثقة متوسطة: الأرقام مقاسة على خلطات معملية محدودة، ومتسقة مع اتجاه المجال، لكن مفيش تكرار على خلطات محلية.",
+   "gaps_ar": "مفيش بيانات تكلفة أو عمر افتراضي، وظروف المعالجة (مواد نانوية / معالجة بخارية) صعبة التكرار في الموقع."
+  },
+  {
+   "question_id": "q_scc_1",
+   "question_ar": "إيه اللي بيحكم خواص SCC الطازجة والمتصلبة، وإزاي نسب البودرة والبدائل بتأثر عليها؟",
+   "search_terms_en": "self-compacting concrete fresh properties compressive strength fly ash",
+   "answer_ar": "الهبوط الانسيابي ومقاومة الضغط بيتوقعوا بدقة معقولة من مكونات الخلطة، ونسبة البودرة (رماد متطاير) هي المتغير الأقوى. البدائل بنسب عالية بتوسع حدود التشغيل لكنها بتنزل المقاومة.",
+   "key_findings": [
+    {
+     "finding_ar": "نموذج شبكة عصبية عاطفية (ENN) توقع الهبوط الانسيابي ومقاومة الضغط للـSCC بمعامل ارتباط 97.8% وخطأ 20.16 مم للهبوط، ومحتوى الرماد المتطاير كان الأكثر تأثيرًا في التوقع.",
+     "evidence_quote": "The overall of Pearson correlation coefficient, r, and root mean square error (RMSE) of ENN model are 97.80% and 20.16 mm, respectively, for the S.",
+     "source_title": "Estimating Slump Flow and Compressive Strength of Self-Compacting Concrete Using Emotional Neural Networks",
+     "source_url": "https://doi.org/10.3390/app10238543",
+     "year": 2020,
+     "study_type": "laboratory",
+     "confidence": "low"
+    },
+    {
+     "finding_ar": "في SCC بنسب استبدال أسمنت عالية (70% رماد متطاير أو زجاج أو حجر جيري، والكاولين 20%)، ألياف PET بنسبة 0.7% أو 4% بلاستيك مكان الركام الناعم أثّرت سلبًا على الخواص الطازجة، والمقاومة عند 28 يوم تراوحت 15.2 إلى 31.64 ميجاباسكال، وأفضل بديل كان الرماد المتطاير.",
+     "evidence_quote": "Further, this produced type of SCC showed a range of compressive strength (15.2-31.64 MPa) at 28 days.",
+     "source_title": "Properties of Sustainable Self- Compacting Concrete Containing PET Waste Plastic with Various Cement Replacement Materials",
+     "source_url": "https://doi.org/10.37650/ijce.2023.170205",
+     "year": 2023,
+     "study_type": "laboratory",
+     "confidence": "medium"
+    }
+   ],
+   "data_points": [
+    {
+     "property": "slump flow (model RMSE)",
+     "value": "20.16",
+     "unit": "mm",
+     "context": "خطأ نموذج ENN",
+     "source_title": "Estimating Slump Flow and Compressive Strength of Self-Compacting Concrete Using Emotional Neural Networks",
+     "source_url": "https://doi.org/10.3390/app10238543",
+     "year": 2020,
+     "confidence": "low"
+    },
+    {
+     "property": "compressive strength (model RMSE)",
+     "value": "2.59",
+     "unit": "MPa",
+     "context": "خطأ نموذج ENN",
+     "source_title": "Estimating Slump Flow and Compressive Strength of Self-Compacting Concrete Using Emotional Neural Networks",
+     "source_url": "https://doi.org/10.3390/app10238543",
+     "year": 2020,
+     "confidence": "low"
+    },
+    {
+     "property": "compressive strength",
+     "value": "15.2 – 31.64",
+     "unit": "MPa",
+     "context": "28 يوم، نسب استبدال عالية",
+     "source_title": "Properties of Sustainable Self- Compacting Concrete Containing PET Waste Plastic with Various Cement Replacement Materials",
+     "source_url": "https://doi.org/10.37650/ijce.2023.170205",
+     "year": 2023,
+     "confidence": "medium"
+    },
+    {
+     "property": "PET fiber content",
+     "value": "0.7",
+     "unit": "% volume",
+     "context": "نسبة ألياف البلاستيك",
+     "source_title": "Properties of Sustainable Self- Compacting Concrete Containing PET Waste Plastic with Various Cement Replacement Materials",
+     "source_url": "https://doi.org/10.37650/ijce.2023.170205",
+     "year": 2023,
+     "confidence": "medium"
+    }
+   ],
+   "code_references": [
+    {
+     "code": "EFNARC",
+     "clause": "غير مذكور",
+     "requirement_ar": "حدود الخواص الطازجة للـSCC: الهبوط، T500، L-Box، مقاومة الانفصال",
+     "source_url": "https://doi.org/10.37650/ijce.2023.170205",
+     "status": "needs_verification"
+    }
+   ],
+   "confidence_note_ar": "الثقة منخفضة إلى متوسطة: نموذج التوقع مبني على مجموعة بيانات واحدة، وتجربة البلاستيك على خلطات معملية بنسب استبدال غير معتادة.",
+   "gaps_ar": "مفيش تحقق للنموذج على مواد محلية، ومفيش اختبار متانة طويل المدى للخلطات عالية الاستبدال."
+  },
+  {
+   "question_id": "q_frc_1",
+   "question_ar": "إيه اللي بتعمله الألياف (حديد / بوليمر / طبيعية) في المقاومة والتشوه، وإيه حدودها؟",
+   "search_terms_en": "steel fiber reinforced concrete tensile flexural strength natural fibers",
+   "answer_ar": "الألياف بتشتغل على الشد والمطيلية أكتر من الضغط. ألياف الصلب في UHPC بتنقل السلوك لمرحلة تصلد انفعالي، والألياف الطبيعية بتدّي مكسب بسيط في الضغط والشد بس بتكلفك تشغيلية.",
+   "key_findings": [
+    {
+     "finding_ar": "UHPC مقوى بألياف صلب بنسبة ماء إلى مادة رابطة 0.15 ومعالجة بخار 90° لمدة 48 ساعة وصل 209 و218 ميجاباسكال ضغط عند 7 و28 يوم، وشد انفلاق 16.1 ميجاباسكال، وانحناء 33.1 ميجاباسكال مع استجابة مطيلة بعد القمة.",
+     "evidence_quote": "The UHPC achieved mean compressive strengths of approximately 209 and 218 MPa at 7 and 28 days, respectively, in 75 × 150 mm cylindrical specimens, indicating only modest strength development after the initial steam-curing period.",
+     "source_title": "Fracture-Controlled Mechanical Behavior of Steel Fiber-Reinforced Ultra-High-Performance Concrete Incorporating Slag and Limestone Powder Under Static and Impact Loading",
+     "source_url": "https://doi.org/10.3390/sci8090248",
+     "year": 2026,
+     "study_type": "laboratory",
+     "confidence": "high"
+    },
+    {
+     "finding_ar": "ألياف سيزال بطول 19 مم ونسبة 1% بالحجم قللت التشغيلية حوالي 20% لكنها رفعت مقاومة الضغط 6% والشد 4%، بينما البولي بروبلين كان مطابق تقريبًا للخلطة المرجعية.",
+     "evidence_quote": "Test results showed that the presence of sisal fibers can improve the compressive strength by about 6%, and the tensile strength by about 4%, compared with the non-reinforced counterpart.",
+     "source_title": "Comparative Evaluation of Sisal and Polypropylene Fiber Reinforced Concrete Properties",
+     "source_url": "https://doi.org/10.3390/fib10040031",
+     "year": 2022,
+     "study_type": "laboratory",
+     "confidence": "low"
+    }
+   ],
+   "data_points": [
+    {
+     "property": "compressive strength",
+     "value": "218",
+     "unit": "MPa",
+     "context": "28 يوم، أسطوانات 75×150 مم",
+     "source_title": "Fracture-Controlled Mechanical Behavior of Steel Fiber-Reinforced Ultra-High-Performance Concrete Incorporating Slag and Limestone Powder Under Static and Impact Loading",
+     "source_url": "https://doi.org/10.3390/sci8090248",
+     "year": 2026,
+     "confidence": "high"
+    },
+    {
+     "property": "split tensile strength",
+     "value": "16.1",
+     "unit": "MPa",
+     "context": "أكثر من 4 أضعاف الخرسانة العادية",
+     "source_title": "Fracture-Controlled Mechanical Behavior of Steel Fiber-Reinforced Ultra-High-Performance Concrete Incorporating Slag and Limestone Powder Under Static and Impact Loading",
+     "source_url": "https://doi.org/10.3390/sci8090248",
+     "year": 2026,
+     "confidence": "high"
+    },
+    {
+     "property": "flexural strength",
+     "value": "33.1",
+     "unit": "MPa",
+     "context": "متوسط",
+     "source_title": "Fracture-Controlled Mechanical Behavior of Steel Fiber-Reinforced Ultra-High-Performance Concrete Incorporating Slag and Limestone Powder Under Static and Impact Loading",
+     "source_url": "https://doi.org/10.3390/sci8090248",
+     "year": 2026,
+     "confidence": "high"
+    },
+    {
+     "property": "compressive strength",
+     "value": "+6",
+     "unit": "%",
+     "context": "سيزال 1% بالحجم",
+     "source_title": "Comparative Evaluation of Sisal and Polypropylene Fiber Reinforced Concrete Properties",
+     "source_url": "https://doi.org/10.3390/fib10040031",
+     "year": 2022,
+     "confidence": "low"
+    }
+   ],
+   "code_references": [],
+   "confidence_note_ar": "الثقة عالية في نتائج ألياف الصلب (قياسات مباشرة ومتسقة)، ومنخفضة في ألياف السيزال (خلطة واحدة ومكسب صغير).",
+   "gaps_ar": "مفيش تقييم تكلفة أو عمر افتراضي، وظروف المعالجة البخارية مش متاحة في كل المواقع."
+  },
+  {
+   "question_id": "q_3dcp_1",
+   "question_ar": "إيه اللي بيحكم قابلية الطباعة (سيولة / بثق / بناء) وإزاي الخلطة بتتوازن مع المقاومة؟",
+   "search_terms_en": "3D printed concrete printability buildability extrudability mix design",
+   "answer_ar": "قابلية الطباعة بتتحكم بنسبة الألياف أو الإضافات المعدنية: كل زيادة في المقاومة بتتخصم من السيولة والقابلية للبثق، والتوازن بيتحدد بعدد الطبقات اللي الخلطة تقدر تشيله من غير ما تنهار.",
+   "key_findings": [
+    {
+     "finding_ar": "ألياف طبيعية من مخلفات النخيل والذرة والموز والأناناس بنسبة 0.2% بالحجم رفعت الضغط 26% والشد 40% والانحناء 20% كمتوسط، وقللت السيولة 10% والقابلية للبثق 8%.",
+     "evidence_quote": "Incorporating 0.2% by volume of date palm, cob skin, banana, pineapple leaf, or coconut fibers individually led to average increases of 26% in compressive strength, 40% in tensile strength, and 20% in flexural strength, and an average decrease of 10% in flowability and 8% in extrudability compared to mixtures devoid of fibers.",
+     "source_title": "Sustainable production of 3D concrete printing using agricultural waste fibers",
+     "source_url": "https://doi.org/10.1038/s41598-025-22153-5",
+     "year": 2025,
+     "study_type": "laboratory",
+     "confidence": "medium"
+    },
+    {
+     "finding_ar": "إضافة 5% خبث لخلطة جيوبوليمر ميتاكاولين للطباعة عدّلت زمن الشك وحسّنت الخواص المتصلبة وقللت التزهير، واتطبعت أعمدة 27 و42 طبقة بقطر 250 مم.",
+     "evidence_quote": "Printability of the mixes is validated with 3DPGPC of 27 and 42 layers of 250 mm diameter columns with mixes 1 and 2 at 0% and 5% slag content, respectively.",
+     "source_title": "Slag-modified metakaolin-based geopolymer for 3D concrete printing application: Evaluating fresh and hardened properties",
+     "source_url": "https://doi.org/10.1016/j.clet.2023.100665",
+     "year": 2023,
+     "study_type": "laboratory",
+     "confidence": "medium"
+    }
+   ],
+   "data_points": [
+    {
+     "property": "fiber volume fraction",
+     "value": "0.2",
+     "unit": "%",
+     "context": "النسبة المثلى",
+     "source_title": "Sustainable production of 3D concrete printing using agricultural waste fibers",
+     "source_url": "https://doi.org/10.1038/s41598-025-22153-5",
+     "year": 2025,
+     "confidence": "medium"
+    },
+    {
+     "property": "compressive strength",
+     "value": "+26",
+     "unit": "%",
+     "context": "متوسط على أنواع الألياف",
+     "source_title": "Sustainable production of 3D concrete printing using agricultural waste fibers",
+     "source_url": "https://doi.org/10.1038/s41598-025-22153-5",
+     "year": 2025,
+     "confidence": "medium"
+    },
+    {
+     "property": "flowability",
+     "value": "-10",
+     "unit": "%",
+     "context": "تأثير الألياف",
+     "source_title": "Sustainable production of 3D concrete printing using agricultural waste fibers",
+     "source_url": "https://doi.org/10.1038/s41598-025-22153-5",
+     "year": 2025,
+     "confidence": "medium"
+    },
+    {
+     "property": "printed layers",
+     "value": "42",
+     "unit": "layer",
+     "context": "عمود بقطر 250 مم، 5% خبث",
+     "source_title": "Slag-modified metakaolin-based geopolymer for 3D concrete printing application: Evaluating fresh and hardened properties",
+     "source_url": "https://doi.org/10.1016/j.clet.2023.100665",
+     "year": 2023,
+     "confidence": "medium"
+    }
+   ],
+   "code_references": [],
+   "confidence_note_ar": "الثقة متوسطة: النتائج معملية على خلطات محدودة، والتحسينات متوسطة على أنواع ألياف مختلفة.",
+   "gaps_ar": "مفيش اختبار متانة أو سلوك على عناصر كاملة، ومفيش مقارنة تكلفة مع الخرسانة التقليدية."
+  },
+  {
+   "question_id": "q_shcdur_1",
+   "question_ar": "إزاي الخرسانة بتلتئم، وإيه اللي بيحدد عرض الشرخ اللي بيتقفل فعلًا؟",
+   "search_terms_en": "bacterial self-healing concrete crack healing width",
+   "answer_ar": "الالتئام بيحصل بترسيب كربونات الكالسيوم بفعل بكتيريا، وعرض الشرخ اللي بيتقفل بيتحدد بقدرة البكتيريا على تحمل القلوية. الالتئام قوي عند السطح وبيضعف جدًا في العمق.",
+   "key_findings": [
+    {
+     "finding_ar": "تدريب تدريجي لبكتيريا Sporosarcina pasteurii على القلوية العالية رفع مقاومة الضغط 16.59%، وقلل الامتصاص 37.74% والنفاذية 23.08% عند 28 يوم، وأقصى عرض شرخ اتقفل 0.57 مم مقابل 0.44 مم للبكتيريا غير المدرَّبة.",
+     "evidence_quote": "In comparison to the undomesticated microbial samples at 28 d, concrete incorporating domesticated microorganisms exhibited a 16.59 % increase in compressive strength, a 37.74 % reduction in sorption, and a 23.08 % decrease in permeability.",
+     "source_title": "Improvement of microbial alkalinity resistance in self-healing cementitious materials by means of gradient domestication",
+     "source_url": "https://doi.org/10.1016/j.cscm.2024.e03546",
+     "year": 2024,
+     "study_type": "laboratory",
+     "confidence": "high"
+    },
+    {
+     "finding_ar": "سلالة B. pseudomycoides HASS3 قفلت شرخ بعرض 0.4 مم عند فتحة الشرخ، لكن نسبة الالتئام في العمق لم تتعد 14%، أي إن الالتئام بيكتفي بقشرة الخرسانة.",
+     "evidence_quote": "In contrast, according to the X-ray μCT results, the maximum healing ratio in the deeper part of the crack was only 14% compared to the crack mouth.",
+     "source_title": "Bio-inspired self-healing of concrete cracks using new B. pseudomycoides species",
+     "source_url": "https://doi.org/10.1016/j.jmrt.2021.03.037",
+     "year": 2021,
+     "study_type": "laboratory",
+     "confidence": "medium"
+    }
+   ],
+   "data_points": [
+    {
+     "property": "closed crack width",
+     "value": "0.57",
+     "unit": "mm",
+     "context": "بكتيريا مدرَّبة تدريجيًا",
+     "source_title": "Improvement of microbial alkalinity resistance in self-healing cementitious materials by means of gradient domestication",
+     "source_url": "https://doi.org/10.1016/j.cscm.2024.e03546",
+     "year": 2024,
+     "confidence": "high"
+    },
+    {
+     "property": "closed crack width",
+     "value": "0.44",
+     "unit": "mm",
+     "context": "بكتيريا غير مدرَّبة",
+     "source_title": "Improvement of microbial alkalinity resistance in self-healing cementitious materials by means of gradient domestication",
+     "source_url": "https://doi.org/10.1016/j.cscm.2024.e03546",
+     "year": 2024,
+     "confidence": "high"
+    },
+    {
+     "property": "healing ratio at crack depth",
+     "value": "14",
+     "unit": "%",
+     "context": "مقارنة بفتحة الشرخ",
+     "source_title": "Bio-inspired self-healing of concrete cracks using new B. pseudomycoides species",
+     "source_url": "https://doi.org/10.1016/j.jmrt.2021.03.037",
+     "year": 2021,
+     "confidence": "medium"
+    }
+   ],
+   "code_references": [],
+   "confidence_note_ar": "الثقة عالية في المقارنة بين البكتيريا المدرَّبة وغير المدرَّبة، ومتوسطة في نسبة الالتئام في العمق (سلالة واحدة).",
+   "gaps_ar": "مفيش تقييم عمر افتراضي أو تكلفة تنفيذ، والتجارب على عينات معملية مش على عناصر مسلحة."
+  },
+  {
+   "question_id": "q_shcdur_2",
+   "question_ar": "إيه اللي بيهدد متانة الخرسانة على المدى الطويل، وإزاي البدائل الأسمنتية بتقلل الأثر؟",
+   "search_terms_en": "concrete durability supplementary cementitious materials sustainability CO2",
+   "answer_ar": "التهديدات الحقيقية للمتانة ميكروبية وكيميائية وبتظهر في الزمن الطويل، والبدائل الأسمنتية بتقلل الأثر البيئي بس بتغيّر حدود المتانة، فالاستبدال لازم يتقيد بنسبة آمنة.",
+   "key_findings": [
+    {
+     "finding_ar": "مراجعة 84 دراسة: مطاط الإطارات حتى 10 إلى 20% كبديل ركام ناعم ينزل المقاومة لكنه بيحسّن المطيلية ومقاومة التجمد والذوبان، وبيوفر 153 إلى 227 ميجاجول لكل م3 و30 إلى 135 كجم CO2 لكل م3.",
+     "evidence_quote": "Empirical polynomial regression models are introduced to quantify strength degradation as a function of CR content, and benchmarking against major design codes indicates that CR levels up to 20 % can satisfy minimum strength requirements for selected exposure classes.",
+     "source_title": "Recycled tire rubber as a fine aggregate replacement in sustainable concrete: a comprehensive review",
+     "source_url": "https://doi.org/10.1515/rams-2025-0210",
+     "year": 2026,
+     "study_type": "review",
+     "confidence": "medium"
+    },
+    {
+     "finding_ar": "التآكل الميكروبي قلل مقاومة عينات OPC بنسبة 34% بعد 90 يوم تعرض لبكتيريا الكبريت، وبعض الحالات وصلت 96%، وإضافة المواد الأسمنتية التكميلية (SCMs) بتقلل الأثر.",
+     "evidence_quote": "For example, OPC mortars exposed to Thiobacillus thioparus showed a 34% decrease in compressive strength after 90 days, while exposure to Acidithiobacillus thiooxidans showed strength losses of 19.9% in PPC and 39.8% in OPC mortars.",
+     "source_title": "Microbial Deterioration Potential and Mitigation Strategies in Blended Cement Structures: A Review",
+     "source_url": "https://doi.org/10.1155/adce/1334960",
+     "year": 2026,
+     "study_type": "review",
+     "confidence": "medium"
+    }
+   ],
+   "data_points": [
+    {
+     "property": "crumb rubber content",
+     "value": "10 – 20",
+     "unit": "%",
+     "context": "الحد الموصى به كبديل ركام",
+     "source_title": "Recycled tire rubber as a fine aggregate replacement in sustainable concrete: a comprehensive review",
+     "source_url": "https://doi.org/10.1515/rams-2025-0210",
+     "year": 2026,
+     "confidence": "medium"
+    },
+    {
+     "property": "embodied energy saving",
+     "value": "153 – 227",
+     "unit": "MJ/m3",
+     "context": "مراجعة 84 دراسة",
+     "source_title": "Recycled tire rubber as a fine aggregate replacement in sustainable concrete: a comprehensive review",
+     "source_url": "https://doi.org/10.1515/rams-2025-0210",
+     "year": 2026,
+     "confidence": "medium"
+    },
+    {
+     "property": "CO2 reduction",
+     "value": "30 – 135",
+     "unit": "kg/m3",
+     "context": "مراجعة 84 دراسة",
+     "source_title": "Recycled tire rubber as a fine aggregate replacement in sustainable concrete: a comprehensive review",
+     "source_url": "https://doi.org/10.1515/rams-2025-0210",
+     "year": 2026,
+     "confidence": "medium"
+    },
+    {
+     "property": "compressive strength loss",
+     "value": "34",
+     "unit": "%",
+     "context": "OPC بعد 90 يوم تعرض ميكروبي",
+     "source_title": "Microbial Deterioration Potential and Mitigation Strategies in Blended Cement Structures: A Review",
+     "source_url": "https://doi.org/10.1155/adce/1334960",
+     "year": 2026,
+     "confidence": "medium"
+    }
+   ],
+   "code_references": [],
+   "confidence_note_ar": "الثقة متوسطة: الاتنين مراجعات أدبيات مش تجارب جديدة، والأرقام حدود موصى بها مش قيم تصميمية.",
+   "gaps_ar": "مفيش بروتوكول اختبار قياسي للمتانة الميكروبية، وحدود الاستبدال بتختلف حسب فئة التعرض والكود."
+  },
+  {
+   "question_id": "q_codes_1",
+   "question_ar": "إيه اللي بتقوله الأكواد والمواصفات (ACI / EN / ASTM / EFNARC) عن النتائج دي؟",
+   "search_terms_en": "ACI 239 EFNARC EN 206 ASTM concrete code requirements",
+   "answer_ar": "الأوراق بتقارن نتائجها بمعايير أكواد (ACI 239، EFNARC) لكن من غير ما تنقل رقم البند، فالمرجع لازم يتحقق من نص الكود قبل ما يتقال للدكاترة.",
+   "key_findings": [
+    {
+     "finding_ar": "الخلطة المرجعية كانت الأعلى في معامل المرونة في كل الأعمار وحققت معايير ACI 239، والخلطات المعدلة قاربتها بعد 90 يوم.",
+     "evidence_quote": "Moreover, the Control mix consistently outperforms the optimized blends in modulus of elasticity at all ages, meeting ACI 239 criteria.",
+     "source_title": "ANOVA-guided assessment of waste glass and limestone powder influence on ultra-high-performance concrete properties",
+     "source_url": "https://doi.org/10.1016/j.cscm.2024.e03231",
+     "year": 2024,
+     "study_type": "laboratory",
+     "confidence": "low"
+    },
+    {
+     "finding_ar": "كل الخواص الطازجة المقاسة كانت داخل حدود دليل EFNARC، وإضافة البلاستيك أثرت عليها سلبًا لكن من غير ما تخرجها عن الحدود.",
+     "evidence_quote": "The obtained results all tested fresh properties, which include slump flow, T500, L-Box and segregation resistance were within the limits of the specification reported in EFNERC guidelines.",
+     "source_title": "Properties of Sustainable Self- Compacting Concrete Containing PET Waste Plastic with Various Cement Replacement Materials",
+     "source_url": "https://doi.org/10.37650/ijce.2023.170205",
+     "year": 2023,
+     "study_type": "laboratory",
+     "confidence": "low"
+    }
+   ],
+   "data_points": [],
+   "code_references": [
+    {
+     "code": "ACI 239",
+     "clause": "غير مذكور",
+     "requirement_ar": "معامل مرونة UHPC لازم يحقق معايير ACI 239",
+     "source_url": "https://doi.org/10.1016/j.cscm.2024.e03231",
+     "status": "needs_verification"
+    },
+    {
+     "code": "EFNARC",
+     "clause": "غير مذكور",
+     "requirement_ar": "حدود الخواص الطازجة للـSCC: الهبوط، T500، L-Box، مقاومة الانفصال",
+     "source_url": "https://doi.org/10.37650/ijce.2023.170205",
+     "status": "needs_verification"
+    }
+   ],
+   "confidence_note_ar": "الثقة منخفضة: المرجع هو الملخص، ومفيش رقم بند ولا نص كود متحقق منه.",
+   "gaps_ar": "لازم مراجعة نص ACI 239 و EFNARC و EN 206 من المصدر الرسمي قبل أي اقتباس في البريزنتيشن."
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://doi.org/10.1515/rams-2025-0210",
+   "title": "Recycled tire rubber as a fine aggregate replacement in sustainable concrete: a comprehensive review",
+   "year": 2026,
+   "confidence": "medium"
+  },
+  {
+   "url": "https://doi.org/10.1155/adce/1334960",
+   "title": "Microbial Deterioration Potential and Mitigation Strategies in Blended Cement Structures: A Review",
+   "year": 2026,
+   "confidence": "medium"
+  },
+  {
+   "url": "https://doi.org/10.3390/sci8090248",
+   "title": "Fracture-Controlled Mechanical Behavior of Steel Fiber-Reinforced Ultra-High-Performance Concrete Incorporating Slag and Limestone Powder Under Static and Impact Loading",
+   "year": 2026,
+   "confidence": "high"
+  },
+  {
+   "url": "https://doi.org/10.1038/s41598-025-22153-5",
+   "title": "Sustainable production of 3D concrete printing using agricultural waste fibers",
+   "year": 2025,
+   "confidence": "medium"
+  },
+  {
+   "url": "https://doi.org/10.1016/j.rineng.2025.104084",
+   "title": "CNT/DFNS nanoparticles as a valuable admixture for ultrahigh-performance concrete",
+   "year": 2025,
+   "confidence": "medium"
+  },
+  {
+   "url": "https://doi.org/10.1016/j.cscm.2024.e03546",
+   "title": "Improvement of microbial alkalinity resistance in self-healing cementitious materials by means of gradient domestication",
+   "year": 2024,
+   "confidence": "high"
+  },
+  {
+   "url": "https://doi.org/10.1016/j.cscm.2024.e03231",
+   "title": "ANOVA-guided assessment of waste glass and limestone powder influence on ultra-high-performance concrete properties",
+   "year": 2024,
+   "confidence": "medium"
+  },
+  {
+   "url": "https://doi.org/10.1016/j.clet.2023.100665",
+   "title": "Slag-modified metakaolin-based geopolymer for 3D concrete printing application: Evaluating fresh and hardened properties",
+   "year": 2023,
+   "confidence": "medium"
+  },
+  {
+   "url": "https://doi.org/10.37650/ijce.2023.170205",
+   "title": "Properties of Sustainable Self- Compacting Concrete Containing PET Waste Plastic with Various Cement Replacement Materials",
+   "year": 2023,
+   "confidence": "medium"
+  },
+  {
+   "url": "https://doi.org/10.3390/fib10040031",
+   "title": "Comparative Evaluation of Sisal and Polypropylene Fiber Reinforced Concrete Properties",
+   "year": 2022,
+   "confidence": "low"
+  },
+  {
+   "url": "https://doi.org/10.1016/j.jmrt.2021.03.037",
+   "title": "Bio-inspired self-healing of concrete cracks using new B. pseudomycoides species",
+   "year": 2021,
+   "confidence": "medium"
+  },
+  {
+   "url": "https://doi.org/10.3390/app10238543",
+   "title": "Estimating Slump Flow and Compressive Strength of Self-Compacting Concrete Using Emotional Neural Networks",
+   "year": 2020,
+   "confidence": "low"
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تكنولوجيا الخرسانة المتقدمة — عرض تفاعلي</title>
+<meta name="description" content="عرض تفاعلي لبحث مبني على أتمتة: محاور الخرسانة المتقدمة، نتائج بمصادرها واقتباساتها، ودرجات ثقة.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="sc-app">
+  <div class="sc-wrap">
+
+    <header class="sc-hero">
+      <div class="sc-hero-in">
+        <div class="sc-hero-text">
+          <div class="sc-hero-top">
+            <span class="sc-kicker" dir="ltr">ADVANCED CONCRETE TECHNOLOGY</span>
+            <span class="sc-sample" id="samplePill">بيانات تجريبية</span>
+          </div>
+          <h1>تكنولوجيا الخرسانة المتقدمة</h1>
+          <p class="sc-lede">
+            عرض تفاعلي لبحث مبني على أتمتة. كل سؤال بيتحوّل لوكيل مستقل، وكل نتيجة بتيجي بمصدرها واقتباسها،
+            وكل رقم بيتفلتر حسب المحور ودرجة الثقة.
+          </p>
+        </div>
+        <figure class="sc-hero-fig">
+          <img src="hero.jpg" width="1400" height="788" alt="قشرة خرسانية رقيقة الانحناء تحت ضوء جانبي">
+          <figcaption>صورة توضيحية لشكل خرساني، مش من الدراسة.</figcaption>
+        </figure>
+      </div>
+
+      <p class="sc-banner" id="banner" role="status"></p>
+      <div class="sc-stats" id="stats"></div>
+      <p class="sc-note" id="note"></p>
+
+      <nav class="sc-nav" aria-label="أقسام الصفحة">
+        <a href="#pipeline">الوركفلو</a>
+        <a href="#axes">المحاور</a>
+        <a href="#results">النتائج</a>
+        <a href="#method">المنهج</a>
+        <a href="#sources">المصادر</a>
+      </nav>
+    </header>
+
+    <section class="sc-sec" id="pipeline">
+      <span class="sc-kicker" dir="ltr">01 / PIPELINE</span>
+      <h2>إزاي البحث بيتعمل</h2>
+      <p class="sc-sub">ست مراحل على n8n. اضغط على أي مرحلة تشوف اللي داخل لها واللي طالع منها، والقاعدة اللي بتمنع الخطأ فيها.</p>
+      <div class="sc-pipe" id="pipe"></div>
+    </section>
+
+    <section class="sc-sec" id="axes">
+      <span class="sc-kicker" dir="ltr">02 / AXES</span>
+      <h2 id="axesTitle">المحاور والنتائج</h2>
+      <p class="sc-sub">الشريط تحت كل محور بيوضح توزيع الثقة في نتايجه. اضغط على المحور تفلتر النتائج عليه.</p>
+      <div class="sc-axes" id="axes-grid"></div>
+      <div id="questions"></div>
+    </section>
+
+    <section class="sc-sec" id="results">
+      <span class="sc-kicker" dir="ltr">03 / FINDINGS</span>
+      <h2>النتائج: ادعاء، اقتباس، مصدر</h2>
+      <p class="sc-sub">كل بطاقة فيها جملة بالعربي، اقتباس حرفي بالإنجليزي من الملخص، والمصدر برابطه. فلتر بالمحور أو الثقة أو نوع الدراسة.</p>
+
+      <div class="sc-filters">
+        <div class="sc-filter">
+          <span class="sc-filter-l">المحور</span>
+          <div class="sc-chips" id="f-axis"></div>
+        </div>
+        <div class="sc-filter">
+          <span class="sc-filter-l">الثقة</span>
+          <div class="sc-chips" id="f-conf"></div>
+        </div>
+        <div class="sc-filter">
+          <span class="sc-filter-l">نوع الدراسة</span>
+          <div class="sc-chips" id="f-type"></div>
+        </div>
+        <div class="sc-filter sc-filter-search">
+          <label class="sc-filter-l" for="f-q">بحث في النتائج</label>
+          <input id="f-q" class="sc-input" type="text" placeholder="مثال: التئام، ألياف، 3DCP" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="sc-count">
+        <span id="count"></span>
+        <button type="button" class="sc-reset" id="reset" hidden>إعادة ضبط</button>
+      </div>
+
+      <div class="sc-grid" id="grid"></div>
+      <div class="sc-empty" id="empty" hidden>
+        <p>مفيش نتائج بالفلتر ده.</p>
+        <button type="button" class="sc-reset" id="reset2">إعادة ضبط الفلاتر</button>
+      </div>
+    </section>
+
+    <section class="sc-sec" id="method">
+      <span class="sc-kicker" dir="ltr">04 / METHOD</span>
+      <h2>إيه اللي بيخلي الدكتور يثق</h2>
+      <div class="sc-method">
+        <div class="sc-m">
+          <span class="sc-m-n">01</span>
+          <h3>الاقتباس حرفي</h3>
+          <p>كل نتيجة وراها جملة منقولة زي ما هي من الملخص الإنجليزي، مش إعادة صياغة.</p>
+        </div>
+        <div class="sc-m">
+          <span class="sc-m-n">02</span>
+          <h3>المصدر برابطه</h3>
+          <p>كل بطاقة فيها عنوان الورقة وسنتها ورابط DOI، تقدر تفتحه وتقرأ الأصل.</p>
+        </div>
+        <div class="sc-m">
+          <span class="sc-m-n">03</span>
+          <h3>الثقة بتنزل لما الدليل يضعف</h3>
+          <p>لو الملخص مفيهوش رقم أو الدليل مش مباشر، الدرجة تنزل والفجوة تتكتب في نفس البطاقة.</p>
+        </div>
+      </div>
+      <div class="sc-limits">
+        <h3>حدود لازم تتقال في البريزنتيشن</h3>
+        <ul>
+          <li>النظام بيقرأ <b>ملخصات</b>، مش النص الكامل للورقة.</li>
+          <li>مفيش تحقق معملي: الأرقام منقولة من الورقة زي ما هي.</li>
+          <li>بنود الأكواد اللي مالهاش رقم بند متحقق منه بتظهر بـ «يحتاج تحقق».</li>
+          <li id="limits-sample">العينة الحالية تجريبية: الصياغة العربية ودرجات الثقة مش نهائية.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sc-sec" id="sources">
+      <span class="sc-kicker" dir="ltr">05 / SOURCES</span>
+      <h2 id="sourcesTitle">المصادر</h2>
+      <ul class="sc-sources" id="sources-list"></ul>
+    </section>
+
+    <footer class="sc-foot" id="foot"></footer>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
