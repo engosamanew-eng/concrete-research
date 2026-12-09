@@ -41,3 +41,60 @@ cannot be fetched.
 
 Content and papers belong to their respective authors. Code in this repository is provided
 as-is for the showcase.
+
+## figures[] (optional)
+
+Figures and clips from the published papers are attributed to the paper they come from. They are
+never presented as the site owner's own results, and an image is only hosted when its licence is
+documented in the source record.
+
+```json
+"figures": [
+  {
+    "id": "fig-hsc-1",
+    "type": "image",
+    "source_url": "https://doi.org/10.1016/j.rineng.2025.104084",
+    "source_title": "...",
+    "year": 2025,
+    "locator": "Fig. 4",
+    "caption_ar": "...",
+    "caption_original": "Fig. 4 - Compressive strength development ...",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "media/fig-hsc-1.jpg",
+    "question_id": "q_hsc_1"
+  }
+]
+```
+
+| field | required | notes |
+| --- | --- | --- |
+| `id` | yes | stable id, also used for the file name |
+| `type` | yes | `image` or `video` |
+| `source_url` | yes | the paper; the credit line links here |
+| `source_title` | yes | shown with the credit |
+| `year` | no | publication year |
+| `locator` | yes when `url` is set | e.g. `Fig. 4`, `Table 2` |
+| `caption_ar` | yes | what the figure shows, in Arabic |
+| `caption_original` | no | the paper's own caption wording |
+| `license` | yes when `url` is set | read from the source record, never guessed |
+| `license_url` | no | link to the licence text |
+| `url` | no | repo-relative path, only for hosted, licence-cleared files |
+| `poster_url` | no | video poster frame |
+| `question_id` | no | place the figure with that question's findings |
+
+Rules the pipeline and the page both follow:
+
+- **Reusable licences only.** `CC BY`, `CC BY-SA`, `CC BY-NC`, `CC0` or public domain, taken from the
+  source record: the DOAJ journal licence field, or a licence URL returned by Crossref. No licence
+  evidence means no image.
+- **No licence evidence, no hosted file.** `license` missing, `unknown` or `all rights reserved` means
+  the page renders a link card with the caption and the DOI instead of the image.
+- **Never hotlink a publisher's image.** A figure that is shown is downloaded into `media/` in this
+  repo and served from Pages; the credit line links to the DOI.
+- **Video is link-only by default**, with a poster frame, unless the licence clearly allows reuse.
+- **Every figure's paper also appears in `sources[]`.**
+- A finding may point at a figure with `"figure_id": "fig-hsc-1"` (optional, one per finding).
+
+Publishing a run with no `figures` key leaves the page exactly as it is: the section is additive and
+optional, like `axes`.
