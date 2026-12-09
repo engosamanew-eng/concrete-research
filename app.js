@@ -37,7 +37,7 @@ const AXES_FALLBACK = [
   { id: 'codes', code: 'CODES', name_ar: 'الأكواد والمواصفات', name_en: 'ACI · EN · ASTM · EFNARC' },
 ];
 
-const CONF_AR = { high: 'ثقة عالية', medium: 'ثقة متوسطة', low: 'ثقة منخفضة' };
+const CONF_AR = { high: 'ثقة عالية', medium: 'ثقة متوسطة', low: 'ثقة منخفضة', literal_match: 'مطابق حرفيًا', needs_verification: 'يحتاج تحقق', partial: 'مطابقة جزئية' };
 const CONF_ORDER = ['high', 'medium', 'low'];
 const TYPE_AR = { review: 'مراجعة', laboratory: 'معملية', field: 'ميدانية', standard: 'كود', preprint: 'مسودة' };
 const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
@@ -293,11 +293,13 @@ function chip(label, value, group, on, attrs) {
 }
 
 function renderFilters() {
-  const types = Array.from(new Set(ITEMS.map((i) => i.study_type)));
+  const types = Array.from(new Set(ITEMS.map((i) => i.study_type))).filter(Boolean);
+  const confs = Array.from(new Set(ITEMS.map((i) => i.confidence))).filter(Boolean);
+  const confOrder = CONF_ORDER.filter((c) => confs.includes(c)).concat(confs.filter((c) => !CONF_ORDER.includes(c)));
   $('f-axis').innerHTML = chip('الكل', 'all', 'axis', true) +
     AXES.map((a) => chip(a.code, a.id, 'axis', false, 'dir="ltr"')).join('');
   $('f-conf').innerHTML = chip('الكل', 'all', 'conf', true) +
-    CONF_ORDER.map((c) => chip(CONF_AR[c], c, 'conf', false)).join('');
+    confOrder.map((c) => chip(CONF_AR[c] || c, c, 'conf', false)).join('');
   $('f-type').innerHTML = chip('الكل', 'all', 'type', true) +
     types.map((t) => chip(TYPE_AR[t] || t, t, 'type', false)).join('');
 
@@ -340,8 +342,10 @@ function card(it) {
   const numHtml = main
     ? `<span class="sc-num" dir="ltr"><bdi class="sc-num-v">${esc(main.value)}</bdi><bdi class="sc-num-u">${esc(main.unit || '')}</bdi></span>`
     : `<span class="sc-num sc-num-none">بدون رقم في الملخص</span>`;
-  const propHtml = main ? `<span class="sc-num-p" dir="ltr">${esc(main.property)}</span>` : '';
-  const ctxHtml = main && main.context ? `<span class="sc-num-c">${esc(main.context)}</span>` : '';
+  const sameText = main ? normTxt(main.property) === normTxt(it.finding_ar) : false;
+  const propHtml = main && main.property && !sameText ? `<span class="sc-num-p" dir="auto">${esc(main.property)}</span>` : '';
+  const ctxSame = main && main.context ? normTxt(main.context) === normTxt(it.evidence_quote) : false;
+  const ctxHtml = main && main.context && !ctxSame ? `<span class="sc-num-c">${esc(main.context)}</span>` : '';
   const vf = v.literal
     ? '<span class="sc-vf sc-vf-ok">مطابق حرفيًا</span>'
     : '<span class="sc-vf sc-vf-warn">يحتاج تحقق</span>';
@@ -369,7 +373,7 @@ function card(it) {
   return `<article class="sc-card" data-key="${esc(it.key)}">
     <div class="sc-card-top">
       <span class="sc-chip" dir="ltr">${esc(a ? a.code : '—')}</span>
-      <span class="sc-badge sc-badge-${esc(it.confidence)}">${esc(CONF_AR[it.confidence] || it.confidence)}</span>
+      ${TYPE_AR[it.study_type] ? `<span class="sc-badge">${esc(TYPE_AR[it.study_type])}</span>` : ''}
     </div>
     <div class="sc-numrow">
       ${numHtml}
@@ -382,7 +386,11 @@ function card(it) {
     ${it.figure_id ? `<a class="sc-fig-link" href="#fig-${esc(String(it.figure_id).replace(/[^a-zA-Z0-9_-]/g, ''))}">شاهد ${esc(FIG_LOC[it.figure_id] || 'الشكل')} ↗</a>` : ''}
     <div class="sc-src">
       <a class="sc-src-title" href="${esc(safeUrl(it.source_url))}" target="_blank" rel="noreferrer noopener" dir="ltr" lang="en">${esc(it.source_title)}</a>
-      <span class="sc-src-meta"><bdi dir="ltr">${esc(it.year)}</bdi><span class="sc-dot" aria-hidden="true">·</span>${esc(TYPE_AR[it.study_type] || it.study_type)}<span class="sc-dot" aria-hidden="true">·</span><a class="sc-doi" href="${esc(safeUrl(it.source_url))}" target="_blank" rel="noreferrer noopener">DOI</a></span>
+      <span class="sc-src-meta">${[
+        it.year ? `<bdi dir="ltr">${esc(it.year)}</bdi>` : '',
+        (TYPE_AR[it.study_type] || it.study_type) ? esc(TYPE_AR[it.study_type] || it.study_type) : '',
+        `<a class="sc-doi" href="${esc(safeUrl(it.source_url))}" target="_blank" rel="noreferrer noopener">DOI</a>`
+      ].filter(Boolean).join('<span class="sc-dot" aria-hidden="true">·</span>')}</span>
     </div>
     <button type="button" class="sc-more" data-key="${esc(it.key)}" aria-expanded="${open}">${open ? 'إغلاق' : 'الفجوة وملاحظة الثقة'}</button>
     ${extra}
@@ -652,7 +660,9 @@ async function load() {
     return;
   }
   DATA = data;
-  if (Array.isArray(data.axes) && data.axes.length) AXES = data.axes;
+  if (Array.isArray(data.axes) && data.axes.length) {
+    AXES = data.axes.map((a) => Object.assign({}, a, { code: a.code || a.name_en || a.id }));
+  }
   ITEMS = flatten(data);
   FIG_LOC = {};
   (Array.isArray(data.figures) ? data.figures : []).forEach((f, i) => {
